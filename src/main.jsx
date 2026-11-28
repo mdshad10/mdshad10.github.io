@@ -571,12 +571,13 @@ function ActionLink({ children, className = "", ...props }) {
 }
 
 function Header() {
+  const menuToggleRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") { setMenuOpen(false); menuToggleRef.current?.focus(); }
     };
     const handleResize = () => {
       if (window.innerWidth > 900) setMenuOpen(false);
@@ -601,6 +602,7 @@ function Header() {
         <button
           type="button"
           className="menu-toggle"
+          ref={menuToggleRef}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -1009,7 +1011,12 @@ function Projects() {
                 type="button"
                 className={activeFilter === filter ? "active" : ""}
                 aria-pressed={activeFilter === filter}
-                onClick={() => setActiveFilter(filter)}
+                onClick={(event) => {
+                  setActiveFilter(filter);
+                  if (window.matchMedia("(max-width: 620px)").matches) {
+                    event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion ? "instant" : "smooth" });
+                  }
+                }}
                 key={filter}
               >
                 {activeFilter === filter && <motion.span
