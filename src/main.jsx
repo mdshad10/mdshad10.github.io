@@ -59,15 +59,16 @@ const projectCatalog = [
       "A fixed-point FPGA solver for the Lorenz system with HPS control and real-time VGA visualization.",
     impact: "Real-time chaotic-system integration",
     bullets: [
-      "Implemented a synthesizable Euler-integration DDA core for three coupled differential equations.",
-      "Added memory-mapped HPS controls for parameters, initial conditions, speed, pause, reset, and display management."
+      "Concepts: numerical integration, chaotic dynamics, and the tradeoff between fixed-point precision and hardware cost.",
+      "System design: divide continuous computation and interactive control between the FPGA and its processor.",
+      "Outcome: real-time attractor visualization with adjustable parameters, initial conditions, and playback controls."
     ],
     tools: ["Verilog", "Cyclone V", "HPS", "VGA"],
     filters: ["FPGA"],
     image: "/assets/projects/hardware-ode-solver.jpg",
     imageAlt: "Lorenz attractors rendered by the hardware ODE solver",
     detail:
-      "We implemented a hardware-based ODE solver on the DE1-SoC FPGA to integrate the Lorenz system using a Digital Differential Analyzer and first-order Euler integration in fixed-point arithmetic. The DDA core ran entirely in synthesizable Verilog while the Hard Processor System provided high-level control, letting us configure parameters and initial conditions to explore the attractor's sensitivity to small perturbations. Solver outputs streamed to the HPS and rendered live on a VGA display, with a command-line interface for adjusting the Lorenz parameters, timestep, and animation speed during operation.",
+      "We built an FPGA-based solver to explore the Lorenz system, a classic example of how a deterministic system can produce chaotic behavior. The project connects numerical simulation with digital hardware: repeated calculations become a continuous stream of updates rather than a software-only computation. It also illustrates sensitivity to initial conditions, where small changes can produce very different trajectories over time. The FPGA handles the numerical workload while the processor provides interactive control and visualization. Real-time VGA output makes the behavior visible as parameters change, bringing together numerical precision, hardware throughput, and a responsive user interface.",
     visual: "tpu",
     tone: "lime"
   },
@@ -81,15 +82,16 @@ const projectCatalog = [
       "An interactive 640×480 Mandelbrot renderer using parallel fixed-point iterator pipelines and on-chip memory.",
     impact: "43 parallel iterators · 20 ms frame",
     bullets: [
-      "Mapped concurrent iterators across DSP blocks and dedicated M10K memories to reduce contention.",
-      "Built HPS-controlled pan and zoom with direct FPGA-to-VGA pixel output and performance monitoring."
+      "Concepts: fractal visualization, independent pixel workloads, and fixed-point numerical representation.",
+      "Engineering focus: balance parallel computation with memory bandwidth and display timing.",
+      "User experience: processor-controlled pan and zoom with direct VGA output and performance monitoring."
     ],
     tools: ["Verilog", "Fixed-Point", "M10K", "VGA"],
     filters: ["FPGA"],
     image: "/assets/projects/mandelbrot-visualizer.jpg",
     imageAlt: "Mandelbrot set rendered on the FPGA-driven VGA display",
     detail:
-      "We designed a Mandelbrot set visualizer on the DE1-SoC FPGA that computes and renders a high-resolution fractal in real time. For every pixel in a 640x480 display, the system evaluates the complex iteration z(n+1) = z(n)^2 + c to determine whether the sequence diverges, coloring each pixel by how many iterations it took. The core ran in synthesizable Verilog with fixed-point arithmetic across parallel iterator pipelines writing to dedicated on-chip memory, while the HPS handled panning and zooming by recomputing the fractal whenever the viewport changed.",
+      "We built an interactive Mandelbrot visualizer to study how a highly repetitive graphics workload can benefit from FPGA parallelism. Each pixel represents an independent calculation, but different parts of the image require different amounts of work. That makes the project an exercise in balancing compute resources, memory access, and display bandwidth rather than simply adding more arithmetic units. Panning and zooming connect the hardware renderer to an interactive viewing experience. The completed design used 43 parallel iterators and achieved a 20 ms frame time at 640×480 resolution, demonstrating the value of matching a parallel architecture to its workload.",
     visual: "cpu",
     tone: "violet"
   },
@@ -103,15 +105,16 @@ const projectCatalog = [
       "A hardware-accelerated physical-modeling synthesizer that solves a damped 2D wave equation in real time.",
     impact: "12,800 nodes at 48 kHz",
     bullets: [
-      "Parallelized column compute units using 1.17 fixed-point arithmetic, DSP blocks, and M10K memories.",
-      "Streamed center-node amplitude to the onboard audio DAC for continuous synthesized drum output."
+      "Concepts: physical modeling, coupled wave behavior, damping, and the relationship between vibration and sound.",
+      "Engineering focus: balance numerical precision, parallel computation, and limited FPGA resources.",
+      "Outcome: continuous synthesized drum audio delivered through the onboard audio DAC."
     ],
     tools: ["Verilog", "FPGA Audio", "DSP Blocks", "M10K"],
     filters: ["FPGA"],
     image: "/assets/projects/multiprocessor-drum-synthesis.jpg",
     imageAlt: "Labeled DE1-SoC controls for the multiprocessor drum synthesizer",
     detail:
-      "We developed a hardware-accelerated drum synthesizer on the DE1-SoC by simulating a damped 2D wave equation across a mesh of discretized nodes representing a drum's surface. Each node's amplitude was updated from its four nearest neighbors plus a damping term for energy loss and a nonlinear tension term for the classic pitch-glide of a real drum, sampled at 48 kHz and streamed to an audio DAC. The computation ran entirely in Verilog using 1.17 fixed-point arithmetic, with a parallel column architecture that let us synthesize more than 87 columns at once.",
+      "We developed a digital drum synthesizer that produces sound by modeling a vibrating surface rather than playing a recording. A virtual drum is represented as a mesh of interacting points, so the character of the sound emerges from the motion of the model. Updating that mesh fast enough for audio connects numerical simulation with real-time hardware design. The project also explores how damping and tension influence a synthesized instrument, including how its pitch changes as a strike decays. Our FPGA implementation simulated 12,800 nodes at 48 kHz, linking a spatial model to continuous audio output.",
     visual: "audio",
     tone: "orange"
   },
@@ -125,14 +128,17 @@ const projectCatalog = [
       "An ultra-low-latency, fully streaming FPGA pipeline for real-time sensor-data reconstruction.",
     impact: "120 ns end-to-end latency",
     bullets: [
-      "Built fixed-point datapaths with pipelined DSP blocks, BRAM, FSMs, and parallel compute architectures.",
-      "Integrated DMA-based HPS–FPGA communication, TCP streaming, and deterministic validation at 50 MHz."
+      "Concepts: wavefront reconstruction, streaming dataflow, and the difference between latency and throughput.",
+      "Engineering focus: coordinate numerical precision, hardware parallelism, and processor–FPGA communication.",
+      "Validation: use reconstruction diagnostics to connect fast hardware output with meaningful sensor results."
     ],
     tools: ["SystemVerilog", "Cyclone V", "DMA", "Fixed-Point DSP"],
     filters: ["FPGA"],
     image: "/assets/projects/shack-hartmann-diagnostics.png",
     imageAlt: "HCIPy and FPGA wavefront reconstruction diagnostic plots",
     website: "https://people.ece.cornell.edu/land/courses/ece5760/FinalProjects/s2026/sjb336_mss464_mjg397/sjb336_mss464_mjg397/sjb336_mss464_mjg397/index.html",
+    detail:
+      "We developed a streaming FPGA reconstruction engine for a Shack–Hartmann sensor, which measures the shape of an optical wavefront. In adaptive optics, reconstruction must keep up with incoming measurements so a system can respond to changing distortions. The central challenge is predictable latency: the result needs to arrive quickly and consistently, not just achieve a high average processing rate. This project connects optical sensing with hardware acceleration, numerical representation, and system-level communication. The design achieved 120 ns end-to-end latency in the documented 50 MHz setup, with diagnostic comparisons supporting validation of the reconstruction behavior.",
     visual: "tpu",
     tone: "lime"
   },
@@ -146,14 +152,17 @@ const projectCatalog = [
       "A 32×32-bit ternary content-addressable memory with fully parallel search and hierarchical priority encoding.",
     impact: "900 ps search latency",
     bullets: [
-      "Designed ternary bitcells, dynamic matchlines, precharge circuitry, write drivers, and a 32-to-5 priority encoder.",
-      "Verified schematic, extracted, timing, power, RC-delay, and matchline behavior."
+      "Concepts: associative lookup, ternary matching, and selecting a result when multiple entries match.",
+      "Engineering focus: understand how circuit organization and physical layout affect search speed and power.",
+      "Validation: compare schematic and extracted behavior, including timing and matchline characteristics."
     ],
     tools: ["VLSI", "Custom Layout", "SPICE", "Timing Analysis"],
     filters: ["VLSI"],
     image: "/assets/projects/tcam-top-level.png",
     imageAlt: "Top-level schematic for the 32 by 32 ternary content-addressable memory",
     report: "/assets/reports/tcam-final-project.pdf",
+    detail:
+      "We designed a 32×32-bit ternary content-addressable memory, or TCAM, to explore a memory structure that searches by content rather than by address. Ternary matching supports both exact values and entries that do not need to match a particular bit, making it useful for rule-based lookup. The project spans the gap between a digital specification and a physical circuit: logical correctness alone is not enough when timing, power, and layout parasitics affect the result. The completed design reported 900 ps search latency and included parallel matching and priority selection, with schematic and extracted verification used to evaluate circuit behavior.",
     visual: "cpu",
     tone: "violet"
   },
@@ -167,15 +176,16 @@ const projectCatalog = [
       "Single-core and four-core RISC-V systems with private L1 instruction caches and a shared banked L2 data cache.",
     impact: "Up to 2.38× speedup",
     bullets: [
-      "Implemented shortest-path routing and round-robin arbitration on a ring interconnect.",
-      "Developed C microbenchmarks to evaluate throughput, latency, scalability, and synchronization overhead."
+      "Concepts: parallel execution, memory hierarchy, interconnect communication, and synchronization overhead.",
+      "Evaluation: use C microbenchmarks to compare throughput, latency, and scaling across workloads.",
+      "Takeaway: assess useful application speedup alongside communication and shared-resource costs."
     ],
     tools: ["RISC-V", "SystemVerilog", "Caches", "C"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/multicore-riscv-system.png",
     imageAlt: "Four-core RISC-V memory and cache network architecture",
     detail:
-      "We combined microarchitectural components from earlier labs, a variable-latency multiplier, a five-stage pipelined TinyRV2 processor with bypassing, and a two-way set-associative cache, into complete single-core and four-core RISC-V systems. The four-core version gives each core a private instruction cache and shares a four-bank data cache over a custom ring network, and we wrote a multithreaded sorting benchmark using the bthread library to exercise it. Across five microbenchmarks the multicore system delivered up to a 2.38x speedup when parallel work dominated, though thread setup and shared-cache contention kept any benchmark from reaching the ideal 4x.",
+      "We assembled single-core and four-core RISC-V systems to examine what makes parallel hardware useful in practice. Multiple processors can divide a workload, but they still depend on a shared memory system and communication fabric. The project brings processor design, caching, and interconnect behavior together into a complete system, then evaluates how those pieces interact under real programs. Across five microbenchmarks, the multicore design achieved up to 2.38× speedup when parallel work dominated. That result was workload-dependent: thread setup and shared-cache contention limited scaling, illustrating why adding cores does not automatically deliver proportional performance gains.",
     visual: "sensor",
     tone: "orange"
   },
@@ -189,11 +199,14 @@ const projectCatalog = [
       "A scalable systolic-array accelerator and custom instruction interface for neural-network training and inference.",
     impact: "8×8 RTL compute array",
     bullets: [
-      "Integrated pipelined MAC datapaths, activation logic, and on-chip buffering.",
-      "Designed double-buffered weight loading across DRAM, BRAM, and local buffers."
+      "Concepts: systolic computation, multiply–accumulate workloads, and reuse of neural-network data.",
+      "Engineering focus: coordinate compute, activation processing, and movement between memory levels.",
+      "System integration: connect the accelerator to software through a custom instruction interface."
     ],
     tools: ["SystemVerilog", "FPGA", "Python", "Custom ISA"],
     filters: ["FPGA", "Research"],
+    detail:
+      "This research project explores how a systolic array can accelerate the repeated arithmetic found in neural-network workloads. Instead of treating each operation as an isolated task, a systolic architecture moves data through a regular network of compute elements, allowing arithmetic and data reuse to overlap. The 8×8 RTL array connects that architecture to the practical problem of supplying weights and activations without leaving compute resources idle. The work includes buffering and a custom instruction interface for coordinating the accelerator. The 8×8 prototype brings compute and memory coordination together in a regular, scalable hardware structure for neural-network workloads.",
     visual: "tpu",
     tone: "blue"
   },
@@ -207,15 +220,16 @@ const projectCatalog = [
       "A 32-bit, five-stage RISC-V processor with full bypassing, hazard detection, and stall control.",
     impact: "Five-stage pipelined datapath",
     bullets: [
-      "Built the datapath and control across fetch, decode, execute, memory, and writeback.",
-      "Validated forwarding, stalls, and hazards through targeted timing-aware tests."
+      "Concepts: instruction pipelines, data dependencies, control hazards, and the meaning of cycles per instruction.",
+      "Engineering focus: balance throughput improvements with control complexity and correct execution.",
+      "Validation: exercise dependencies, stalls, and control-flow changes through targeted processor tests."
     ],
     tools: ["RISC-V", "SystemVerilog", "RTL", "Verification"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/tinyrv2-pipeline.png",
     imageAlt: "Five-stage TinyRV2 processor pipeline datapath with bypass paths",
     detail:
-      "We designed and evaluated two pipelined processor microarchitectures for the TinyRV2 ISA to work through instruction set architecture, hazard handling, and processor-memory interfacing. The baseline handled data hazards by stalling the pipeline whenever an instruction depended on a value that had not yet been computed, while the alternative added bypassing to forward results from later pipeline stages back to earlier ones. Both designs included squashing logic for control hazards, and the bypassing design cut CPI by roughly 20 percent on a convolution benchmark with minimal added hardware.",
+      "We designed and evaluated a 32-bit, five-stage TinyRV2 processor to understand how pipelining improves instruction throughput. Dividing instruction execution into stages creates opportunities for overlap, but it also introduces dependencies and control decisions that must be handled correctly. Comparing a stalled baseline with a bypassing alternative made those tradeoffs measurable. The project connects instruction-set behavior, processor–memory interaction, and verification of overlapping execution. On a convolution benchmark, the bypassing design reduced cycles per instruction by roughly 20 percent with minimal added hardware. That is a workload-specific result, rather than a claim that every program improves by the same amount.",
     visual: "cpu",
     tone: "violet"
   },
@@ -229,15 +243,16 @@ const projectCatalog = [
       "A real-time Northern Cardinal call synthesizer running on an RP2040 microcontroller.",
     impact: "Interrupt-driven audio synthesis",
     bullets: [
-      "Combined direct digital synthesis, ADSR envelopes, and fixed-point arithmetic.",
-      "Drove an SPI DAC with deterministic timer interrupts."
+      "Concepts: digital sound synthesis, frequency variation, amplitude envelopes, and timed audio sequences.",
+      "Engineering focus: keep audio timing deterministic while handling user interaction.",
+      "Outcome: interactive Northern Cardinal call synthesis with keypad-controlled sequence playback and recording."
     ],
     tools: ["RP2040", "Embedded C", "DSP", "SPI"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/birdsong-synthesizer.png",
     imageAlt: "Spectrogram of a Northern Cardinal call used for the birdsong synthesizer",
     detail:
-      "We built a birdsong synthesizer on the RP2040 to recreate the call of a Northern Cardinal, breaking the song into chirps, swoops, and silences generated with direct digital synthesis. A sine lookup table combined with fixed-point arithmetic produced smooth frequency sweeps, which were sent to a DAC over SPI with amplitude envelopes to keep the transitions natural. A keypad let us play or record sequences, with debouncing handled by a finite state machine and timer interrupts keeping the synthesis timing precise.",
+      "We built a real-time synthesizer that recreates a Northern Cardinal call on an RP2040 microcontroller. Birdsong provides a useful audio-design problem because its recognizable character depends on changes in pitch, amplitude, and timing rather than a single steady tone. The project connects digital signal processing with embedded scheduling: generating a convincing sound also requires delivering samples consistently while accepting user input. The synthesizer supports playable and recordable sequences through a keypad, with audio sent to an external DAC. It demonstrates how limited embedded hardware can produce structured, expressive sound without relying on a prerecorded audio track.",
     visual: "audio",
     tone: "orange"
   },
@@ -251,14 +266,17 @@ const projectCatalog = [
       "An infrared-sensor basketball scoring system built around an interrupt-driven finite-state machine.",
     impact: "Reliable event detection",
     bullets: [
-      "Implemented debouncing, timing windows, and LCD, LED, and audio feedback.",
-      "Designed deterministic sensor handling instead of polling."
+      "Concepts: embedded sensing, event-driven control, and representing real-world interactions as system states.",
+      "Engineering focus: account for noisy or repeated sensor events while keeping feedback responsive.",
+      "User experience: communicate detected events through the display, indicator lights, and audio."
     ],
     tools: ["FRDM-KL46Z", "C", "Sensors", "FSM"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/basketball-hardware.jpg",
     imageAlt: "FRDM-KL46Z basketball scoring tracker hardware and break-beam circuit",
     website: "https://pages.github.coecis.cornell.edu/ece3140-sp2025/kab472-mss464/",
+    detail:
+      "We built an embedded basketball scoring tracker that turns infrared sensor events into a useful, understandable score display. The challenge is distinguishing a genuine scoring event from incidental changes in the sensor signal, rather than simply counting every interruption. This makes the project an exercise in event-driven programming, state-based behavior, and reliable interaction with the physical world. The microcontroller coordinates sensing with visual and audio feedback so users can immediately understand the system state. The result is an event-driven scoring system with LCD, LED, and sound feedback, connecting reliable detection with a clear and immediate response for the player.",
     visual: "sensor",
     tone: "blue",
     href: "https://github.com/mdshad10/Smart-Basketball-Hoop-Embedded-Systems"
@@ -273,14 +291,17 @@ const projectCatalog = [
       "A two-wheeled robot using real-time feedback control, wireless tuning, and gesture-based motion commands.",
     impact: "Stable balancing for 15+ minutes",
     bullets: [
-      "Ran a 1.2 kHz PID loop on the RP2040 with complementary-filter IMU sensor fusion.",
-      "Hosted a Pico W web interface for live tuning and added wireless gesture control."
+      "Concepts: feedback stability, sensor fusion, and the interaction between sensing, computation, and actuation.",
+      "Engineering focus: maintain predictable control timing while supporting wireless interaction.",
+      "User experience: live parameter tuning through a Pico W web interface and wireless gesture commands."
     ],
     tools: ["RP2040", "PID Control", "IMU", "Wi-Fi"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/self-balancing-robot.png",
     imageAlt: "CAD assembly of the two-wheeled self-balancing robot",
     website: "https://ece4760.github.io/Projects/Fall2025/sjb336_jg244_mss464/index.html",
+    detail:
+      "We built a two-wheeled robot that must continually correct its motion to remain upright. The project connects feedback control with the practical challenges of noisy sensors, motor response, and consistent execution timing. Balancing depends on estimating motion well enough to make useful corrections while avoiding unstable reactions to imperfect measurements. A wireless interface supports live tuning, and gesture-based commands extend the system from a balancing experiment into an interactive robot. The completed platform ran a 1.2 kHz control loop and demonstrated stable balancing for more than 15 minutes, providing a sustained operating result alongside the control-loop rate.",
     visual: "sensor",
     tone: "blue"
   },
@@ -294,15 +315,16 @@ const projectCatalog = [
       "A streaming shift-and-add multiplier optimized to skip zero runs and terminate as soon as computation completes.",
     impact: "Variable-latency early termination",
     bullets: [
-      "Used a priority encoder to skip consecutive zero bits instead of wasting shift cycles.",
-      "Separated the datapath and FSM control while validating directed, random, and corner cases."
+      "Concepts: iterative arithmetic, input-dependent latency, and the tradeoff between regular timing and efficiency.",
+      "System integration: coordinate computation with streaming requests, responses, and backpressure.",
+      "Validation: use directed, randomized, and corner-case tests to check correctness across operand patterns."
     ],
     tools: ["Verilog", "FSM", "RTL", "Verification"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/integer-multiplier.png",
     imageAlt: "Variable-latency iterative integer multiplier datapath",
     detail:
-      "We implemented two iterative integer multipliers in Verilog: a fixed-latency baseline and a variable-latency alternative, practicing datapath and control decomposition, FSMs, and streaming interfaces along the way. Both use a val/rdy stream interface and shift-and-add multiplication, but the alternative exploits runs of zeros in the multiplier operand to skip cycles. A priority encoder identifies those runs so the datapath can take variable-sized shifts and terminate as soon as the computation finishes, cutting the number of wasted cycles compared to the one-bit-per-cycle baseline.",
+      "We compared fixed-latency and variable-latency integer multipliers to explore the relationship between workload characteristics and hardware efficiency. A fixed schedule is simple to reason about, but some inputs do not require the same amount of useful work as others. A variable-latency design can respond to that difference, at the cost of more involved coordination between computation and control. The project also considers how a unit with changing completion times fits into a streaming system. Our alternative supported early termination, avoiding unnecessary cycles on suitable operands. The result is input-dependent efficiency rather than a single speedup number that applies to every multiplication.",
     visual: "cpu",
     tone: "violet"
   },
@@ -316,15 +338,16 @@ const projectCatalog = [
       "A two-way set-associative, write-back cache with LRU replacement for the TinyRV2 processor.",
     impact: "Up to 70% lower access latency",
     bullets: [
-      "Built parallel tag/data paths, hit selection, dirty evictions, refills, and LRU tracking.",
-      "Compared miss rate and average memory access latency against a direct-mapped baseline."
+      "Concepts: locality, associativity, replacement policy, and average memory access latency.",
+      "Engineering focus: manage cached data correctly while balancing lookup flexibility and control complexity.",
+      "Evaluation: compare miss behavior and access latency across patterns, not just a single best-case result."
     ],
     tools: ["SystemVerilog", "Caches", "LRU", "Memory"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/blocking-cache.png",
     imageAlt: "Two-way set-associative blocking cache datapath",
     detail:
-      "We designed and evaluated two cache microarchitectures for the TinyRV2 processor to get hands-on experience with memory hierarchies, cache design, and finite-state-machine control. The baseline was a direct-mapped, write-back cache that stalled the processor on a miss, while the alternative added two-way set associativity with LRU replacement to reduce conflict misses. Across our benchmark patterns the alternative consistently cut miss rates and average memory access latency for workloads with conflict or temporal reuse, most notably a 70 percent latency reduction on one loop, while simpler sequential workloads saw little change.",
+      "We compared direct-mapped and two-way set-associative caches to study how a memory hierarchy affects processor performance. A cache can make repeated accesses faster, but its organization determines which data can remain available together. The project examines locality, conflict misses, and the costs of moving data between the cache and memory. Benchmarking the alternatives made the benefit of associativity visible rather than assuming that a more flexible organization must always be better. One loop achieved up to 70% lower access latency, while simpler sequential workloads showed little change. The improvement therefore depends on the access pattern and opportunities for reuse.",
     visual: "tpu",
     tone: "lime"
   },
@@ -338,15 +361,16 @@ const projectCatalog = [
       "A real-time RP2040 simulation visualizing the Gaussian distribution created by repeated Bernoulli trials.",
     impact: "30 FPS VGA simulation",
     bullets: [
-      "Rendered bouncing balls and a live histogram while exposing bounciness and ball-count controls.",
-      "Used DMA-driven SPI audio to generate collision sounds with minimal CPU overhead."
+      "Concepts: repeated Bernoulli trials, probability distributions, and the relationship between individual events and aggregate behavior.",
+      "Engineering focus: share embedded resources across simulation, display updates, audio, and user input.",
+      "User experience: explore the distribution through adjustable simulation parameters and immediate visual feedback."
     ],
     tools: ["RP2040", "VGA", "DMA", "SPI DAC"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/galton-board.png",
     imageAlt: "Real-time VGA Digital Galton Board simulation and distribution histogram",
     detail:
-      "We built a digital Galton Board on the RP2040 to model the statistical behavior of balls falling through repeated binary interactions. Each collision was a Bernoulli trial that deflected a ball left or right with equal probability, and as more balls fell the distribution across the bottom bins approximated a Gaussian curve. A DMA channel streamed a collision sound to an SPI DAC for every hit, and the VGA display rendered the board alongside a live histogram, ball count, and bounciness coefficient, all adjustable through a potentiometer and pushbutton.",
+      "We created an interactive digital Galton Board on the RP2040 to make a statistical idea visible in real time. Repeated left-or-right interactions produce a distribution across the board, and the accumulated histogram reveals how many small random events can form a recognizable overall pattern. The project combines simulation, graphics, sound, and physical controls on a resource-limited microcontroller. That combination makes responsiveness as important as the underlying statistical model. The system achieved a 30 FPS VGA simulation with a live histogram and collision audio, while exposing controls for ball count and bounciness so users could explore the behavior directly.",
     visual: "sensor",
     tone: "orange"
   },
@@ -360,13 +384,14 @@ const projectCatalog = [
       "A one-degree-of-freedom helicopter platform using deterministic PID control and IMU sensor fusion.",
     impact: "1 kHz closed-loop control",
     bullets: [
-      "Fused accelerometer and gyroscope measurements with a complementary filter for stable angle estimates.",
-      "Added isolated PWM motor drive, live VGA visualization, and serial gain tuning."
+      "Concepts: closed-loop control, sensor fusion, and the balance between responsiveness and stable motion.",
+      "Engineering focus: coordinate sensing, control updates, and motor actuation at a predictable rate.",
+      "User experience: inspect motion through live visualization and explore controller behavior through adjustable gains."
     ],
     tools: ["RP2040", "PID", "IMU", "PWM"],
     filters: ["Embedded Systems / Microcontrollers"],
     detail:
-      "We built a one-degree-of-freedom helicopter using the RP2040 to explore feedback control and real-time embedded programming. A ducted fan on a lever arm lifted against gravity as we varied thrust with PWM, while a complementary filter fused gyroscope and accelerometer data from an onboard IMU into a stable angle estimate. A PID controller running at a fixed 1 kilohertz update rate adjusted motor output to track a target angle, with the proportional, integral, and derivative terms tuned to give a fast, steady, oscillation-free response.",
+      "We built a one-degree-of-freedom helicopter platform to study feedback control in a physical system. A motor-driven fan changes the angle of a constrained arm, while motion sensing provides feedback about how the platform responds. The project connects sensor quality, control behavior, and actuator response: a useful controller needs consistent timing as well as a meaningful estimate of the system state. Live visualization and adjustable gains make those relationships observable during experiments. The platform ran a 1 kHz closed-loop controller, with sensor fusion, serial tuning, and VGA feedback supporting investigation of tracking behavior and stability.",
     visual: "audio",
     tone: "blue"
   }
