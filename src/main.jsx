@@ -58,17 +58,21 @@ const projectCatalog = [
     summary:
       "A fixed-point FPGA solver for the Lorenz system with HPS control and real-time VGA visualization.",
     impact: "Real-time chaotic-system integration",
+    overview:
+      "We built an interactive simulation of the Lorenz system. Change the starting point slightly and watch two initially similar paths diverge as the FPGA calculates the motion.",
     bullets: [
-      "Concepts: numerical integration, chaotic dynamics, and the tradeoff between fixed-point precision and hardware cost.",
-      "System design: divide continuous computation and interactive control between the FPGA and its processor.",
-      "Outcome: real-time attractor visualization with adjustable parameters, initial conditions, and playback controls."
+      "Displayed three views of the same trajectory on a VGA monitor.",
+      "Added live controls for starting conditions, model parameters, and playback speed.",
+      "Checked the hardware against a software reference using ModelSim and SignalTap."
+    ],
+    moreDetails: [
+      "Each point on the plot depends on the previous one. In a chaotic system, even a small rounding difference can grow over time. That made numerical precision a central design decision.",
+      "We used fixed-point arithmetic to fit the calculations on the FPGA. The onboard processor handled the controls, so we could explore how each parameter changed the shape of the attractor."
     ],
     tools: ["Verilog", "Cyclone V", "HPS", "VGA"],
     filters: ["FPGA"],
     image: "/assets/projects/hardware-ode-solver.jpg",
     imageAlt: "Lorenz attractors rendered by the hardware ODE solver",
-    detail:
-      "We built an FPGA-based solver to explore the Lorenz system, a classic example of how a deterministic system can produce chaotic behavior. The project connects numerical simulation with digital hardware: repeated calculations become a continuous stream of updates rather than a software-only computation. It also illustrates sensitivity to initial conditions, where small changes can produce very different trajectories over time. The FPGA handles the numerical workload while the processor provides interactive control and visualization. Real-time VGA output makes the behavior visible as parameters change, bringing together numerical precision, hardware throughput, and a responsive user interface.",
     visual: "tpu",
     tone: "lime"
   },
@@ -81,17 +85,21 @@ const projectCatalog = [
     summary:
       "An interactive 640×480 Mandelbrot renderer using parallel fixed-point iterator pipelines and on-chip memory.",
     impact: "43 parallel iterators · 20 ms frame",
+    overview:
+      "We built an FPGA renderer that lets you pan and zoom through the Mandelbrot set. Several parts of the image take shape at once as the hardware calculates pixels in parallel.",
     bullets: [
-      "Concepts: fractal visualization, independent pixel workloads, and fixed-point numerical representation.",
-      "Engineering focus: balance parallel computation with memory bandwidth and display timing.",
-      "User experience: processor-controlled pan and zoom with direct VGA output and performance monitoring."
+      "Rendered a 640×480 image directly to a VGA display.",
+      "Used on-chip memory to hold pixel colors for display.",
+      "Added processor controls for navigation and frame timing."
+    ],
+    moreDetails: [
+      "Pixels near the boundary of the set can take much longer to calculate than pixels farther away. That makes the workload uneven, even when each parallel unit gets the same number of pixels.",
+      "We measured a 20 ms frame in the tested view. Zooming also revealed a precision limit. As the view narrows, neighboring pixels represent increasingly similar coordinates that fixed-point hardware must distinguish."
     ],
     tools: ["Verilog", "Fixed-Point", "M10K", "VGA"],
     filters: ["FPGA"],
     image: "/assets/projects/mandelbrot-visualizer.jpg",
     imageAlt: "Mandelbrot set rendered on the FPGA-driven VGA display",
-    detail:
-      "We built an interactive Mandelbrot visualizer to study how a highly repetitive graphics workload can benefit from FPGA parallelism. Each pixel represents an independent calculation, but different parts of the image require different amounts of work. That makes the project an exercise in balancing compute resources, memory access, and display bandwidth rather than simply adding more arithmetic units. Panning and zooming connect the hardware renderer to an interactive viewing experience. The completed design used 43 parallel iterators and achieved a 20 ms frame time at 640×480 resolution, demonstrating the value of matching a parallel architecture to its workload.",
     visual: "cpu",
     tone: "violet"
   },
@@ -104,17 +112,21 @@ const projectCatalog = [
     summary:
       "A hardware-accelerated physical-modeling synthesizer that solves a damped 2D wave equation in real time.",
     impact: "12,800 nodes at 48 kHz",
+    overview:
+      "We built a digital drum that generates sound by simulating a vibrating membrane. Each strike sends waves across a grid of connected points, and their motion determines what you hear.",
     bullets: [
-      "Concepts: physical modeling, coupled wave behavior, damping, and the relationship between vibration and sound.",
-      "Engineering focus: balance numerical precision, parallel computation, and limited FPGA resources.",
-      "Outcome: continuous synthesized drum audio delivered through the onboard audio DAC."
+      "Modeled how tension affects pitch and damping affects decay.",
+      "Updated the membrane in parallel on a DE1-SoC FPGA.",
+      "Played the synthesized sound through the board’s audio output."
+    ],
+    moreDetails: [
+      "A finer grid captures more detail in the shape of a wave. It also gives the hardware more work to finish in the roughly 21 microseconds between audio samples.",
+      "We used ModelSim to inspect the motion of individual points before testing the full grid on the board. Listening to the output let us connect changes in the simulated motion to changes in pitch as a strike faded."
     ],
     tools: ["Verilog", "FPGA Audio", "DSP Blocks", "M10K"],
     filters: ["FPGA"],
     image: "/assets/projects/multiprocessor-drum-synthesis.jpg",
     imageAlt: "Labeled DE1-SoC controls for the multiprocessor drum synthesizer",
-    detail:
-      "We developed a digital drum synthesizer that produces sound by modeling a vibrating surface rather than playing a recording. A virtual drum is represented as a mesh of interacting points, so the character of the sound emerges from the motion of the model. Updating that mesh fast enough for audio connects numerical simulation with real-time hardware design. The project also explores how damping and tension influence a synthesized instrument, including how its pitch changes as a strike decays. Our FPGA implementation simulated 12,800 nodes at 48 kHz, linking a spatial model to continuous audio output.",
     visual: "audio",
     tone: "orange"
   },
@@ -127,18 +139,22 @@ const projectCatalog = [
     summary:
       "An ultra-low-latency, fully streaming FPGA pipeline for real-time sensor-data reconstruction.",
     impact: "120 ns end-to-end latency",
+    overview:
+      "We built an FPGA engine that reconstructs the shape of a light wave from Shack–Hartmann sensor measurements. In adaptive optics, the sooner that shape is known, the sooner a system can correct a distortion.",
     bullets: [
-      "Concepts: wavefront reconstruction, streaming dataflow, and the difference between latency and throughput.",
-      "Engineering focus: coordinate numerical precision, hardware parallelism, and processor–FPGA communication.",
-      "Validation: use reconstruction diagnostics to connect fast hardware output with meaningful sensor results."
+      "Processed a continuous stream of measurements at a 50 MHz clock rate.",
+      "Used parallel fixed-point calculations to reconstruct the wavefront.",
+      "Compared FPGA results with reference plots from HCIPy."
+    ],
+    moreDetails: [
+      "A Shack–Hartmann sensor splits incoming light into an array of spots. Their shifts reveal local changes in the wavefront’s slope. Reconstruction brings those measurements together into a picture of the distortion across the sensor.",
+      "A fast stream of results can still lag behind the incoming light. We measured the delay through the reconstruction engine and checked the resulting wavefront against the software model."
     ],
     tools: ["SystemVerilog", "Cyclone V", "DMA", "Fixed-Point DSP"],
     filters: ["FPGA"],
     image: "/assets/projects/shack-hartmann-diagnostics.png",
     imageAlt: "HCIPy and FPGA wavefront reconstruction diagnostic plots",
     website: "https://people.ece.cornell.edu/land/courses/ece5760/FinalProjects/s2026/sjb336_mss464_mjg397/sjb336_mss464_mjg397/sjb336_mss464_mjg397/index.html",
-    detail:
-      "We developed a streaming FPGA reconstruction engine for a Shack–Hartmann sensor, which measures the shape of an optical wavefront. In adaptive optics, reconstruction must keep up with incoming measurements so a system can respond to changing distortions. The central challenge is predictable latency: the result needs to arrive quickly and consistently, not just achieve a high average processing rate. This project connects optical sensing with hardware acceleration, numerical representation, and system-level communication. The design achieved 120 ns end-to-end latency in the documented 50 MHz setup, with diagnostic comparisons supporting validation of the reconstruction behavior.",
     visual: "tpu",
     tone: "lime"
   },
@@ -151,18 +167,22 @@ const projectCatalog = [
     summary:
       "A 32×32-bit ternary content-addressable memory with fully parallel search and hierarchical priority encoding.",
     impact: "900 ps search latency",
+    overview:
+      "We designed a memory that finds matching entries from a search pattern. Each stored bit can represent a zero, a one, or a wildcard, so a single entry can match several patterns.",
     bullets: [
-      "Concepts: associative lookup, ternary matching, and selecting a result when multiple entries match.",
-      "Engineering focus: understand how circuit organization and physical layout affect search speed and power.",
-      "Validation: compare schematic and extracted behavior, including timing and matchline characteristics."
+      "Compared 32 stored words in parallel, each 32 bits wide.",
+      "Selected a priority result when several entries matched.",
+      "Measured a 300 ps write latency in circuit simulation."
+    ],
+    moreDetails: [
+      "A wildcard lets a rule ignore part of a search word. For example, a network routing rule can match the beginning of an address while accepting any value in the remaining bits.",
+      "We compared the schematic with a simulation that included resistance and capacitance from the physical layout. That showed how wiring affected the time needed to distinguish a match from a mismatch."
     ],
     tools: ["VLSI", "Custom Layout", "SPICE", "Timing Analysis"],
     filters: ["VLSI"],
     image: "/assets/projects/tcam-top-level.png",
     imageAlt: "Top-level schematic for the 32 by 32 ternary content-addressable memory",
     report: "/assets/reports/tcam-final-project.pdf",
-    detail:
-      "We designed a 32×32-bit ternary content-addressable memory, or TCAM, to explore a memory structure that searches by content rather than by address. Ternary matching supports both exact values and entries that do not need to match a particular bit, making it useful for rule-based lookup. The project spans the gap between a digital specification and a physical circuit: logical correctness alone is not enough when timing, power, and layout parasitics affect the result. The completed design reported 900 ps search latency and included parallel matching and priority selection, with schematic and extracted verification used to evaluate circuit behavior.",
     visual: "cpu",
     tone: "violet"
   },
@@ -175,17 +195,21 @@ const projectCatalog = [
     summary:
       "Single-core and four-core RISC-V systems with private L1 instruction caches and a shared banked L2 data cache.",
     impact: "Up to 2.38× speedup",
+    overview:
+      "We built single-core and four-core RISC-V systems to measure when splitting a program across processors pays off. We ran the same set of small programs on both systems to compare execution time.",
     bullets: [
-      "Concepts: parallel execution, memory hierarchy, interconnect communication, and synchronization overhead.",
-      "Evaluation: use C microbenchmarks to compare throughput, latency, and scaling across workloads.",
-      "Takeaway: assess useful application speedup alongside communication and shared-resource costs."
+      "Gave each core its own instruction cache.",
+      "Connected the cores to a shared data cache divided into banks.",
+      "Compared five C microbenchmarks with different amounts of parallel work."
+    ],
+    moreDetails: [
+      "The strongest speedup came when the cores could spend most of their time working independently. On shorter tasks, starting and coordinating threads took a larger share of the total runtime.",
+      "The memory system also affected scaling. Cores could access different cache banks at once, but requests competing for the same bank introduced delays even when the computation itself was easy to divide."
     ],
     tools: ["RISC-V", "SystemVerilog", "Caches", "C"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/multicore-riscv-system.png",
     imageAlt: "Four-core RISC-V memory and cache network architecture",
-    detail:
-      "We assembled single-core and four-core RISC-V systems to examine what makes parallel hardware useful in practice. Multiple processors can divide a workload, but they still depend on a shared memory system and communication fabric. The project brings processor design, caching, and interconnect behavior together into a complete system, then evaluates how those pieces interact under real programs. Across five microbenchmarks, the multicore design achieved up to 2.38× speedup when parallel work dominated. That result was workload-dependent: thread setup and shared-cache contention limited scaling, illustrating why adding cores does not automatically deliver proportional performance gains.",
     visual: "sensor",
     tone: "orange"
   },
@@ -198,15 +222,19 @@ const projectCatalog = [
     summary:
       "A scalable systolic-array accelerator and custom instruction interface for neural-network training and inference.",
     impact: "8×8 RTL compute array",
+    overview:
+      "This research explores how to keep a small neural-network accelerator busy. A grid of processing elements passes data between neighbors, reusing weights and activations across the repeated calculations in matrix multiplication.",
     bullets: [
-      "Concepts: systolic computation, multiply–accumulate workloads, and reuse of neural-network data.",
-      "Engineering focus: coordinate compute, activation processing, and movement between memory levels.",
-      "System integration: connect the accelerator to software through a custom instruction interface."
+      "Built the array in SystemVerilog with local storage for data reuse.",
+      "Designed a custom instruction interface for tensor operations.",
+      "Explored AXI interfaces and direct memory access for data transfers."
+    ],
+    moreDetails: [
+      "A processing element can multiply and accumulate values only as fast as it receives them. Reusing data inside the array reduces the number of trips to external memory and gives neighboring elements a steady supply of work.",
+      "The software side connects tensor operations to the accelerator through a compiler, runtime, and device interface. Keeping board-specific interfaces separate makes it easier to reuse the compute core across platforms."
     ],
     tools: ["SystemVerilog", "FPGA", "Python", "Custom ISA"],
     filters: ["FPGA", "Research"],
-    detail:
-      "This research project explores how a systolic array can accelerate the repeated arithmetic found in neural-network workloads. Instead of treating each operation as an isolated task, a systolic architecture moves data through a regular network of compute elements, allowing arithmetic and data reuse to overlap. The 8×8 RTL array connects that architecture to the practical problem of supplying weights and activations without leaving compute resources idle. The work includes buffering and a custom instruction interface for coordinating the accelerator. The 8×8 prototype brings compute and memory coordination together in a regular, scalable hardware structure for neural-network workloads.",
     visual: "tpu",
     tone: "blue"
   },
@@ -219,17 +247,21 @@ const projectCatalog = [
     summary:
       "A 32-bit, five-stage RISC-V processor with full bypassing, hazard detection, and stall control.",
     impact: "Five-stage pipelined datapath",
+    overview:
+      "We built two versions of a 32-bit RISC-V processor to measure how often instructions wait for earlier results. One version stalls on dependencies, while the other can forward results between pipeline stages.",
     bullets: [
-      "Concepts: instruction pipelines, data dependencies, control hazards, and the meaning of cycles per instruction.",
-      "Engineering focus: balance throughput improvements with control complexity and correct execution.",
-      "Validation: exercise dependencies, stalls, and control-flow changes through targeted processor tests."
+      "Tested dependent instructions, branches, and memory accesses.",
+      "Compared both designs using cycles per instruction.",
+      "Reduced cycles per instruction by about 20% on a convolution benchmark."
+    ],
+    moreDetails: [
+      "A pipeline lets several instructions run at different stages at the same time. When one instruction needs a value that another is still producing, the processor has to decide whether it can safely continue.",
+      "Forwarding made a measurable difference in the convolution benchmark because nearby instructions often used one another’s results. The extra control logic also had to handle cases where the value was still unavailable."
     ],
     tools: ["RISC-V", "SystemVerilog", "RTL", "Verification"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/tinyrv2-pipeline.png",
     imageAlt: "Five-stage TinyRV2 processor pipeline datapath with bypass paths",
-    detail:
-      "We designed and evaluated a 32-bit, five-stage TinyRV2 processor to understand how pipelining improves instruction throughput. Dividing instruction execution into stages creates opportunities for overlap, but it also introduces dependencies and control decisions that must be handled correctly. Comparing a stalled baseline with a bypassing alternative made those tradeoffs measurable. The project connects instruction-set behavior, processor–memory interaction, and verification of overlapping execution. On a convolution benchmark, the bypassing design reduced cycles per instruction by roughly 20 percent with minimal added hardware. That is a workload-specific result, rather than a claim that every program improves by the same amount.",
     visual: "cpu",
     tone: "violet"
   },
@@ -242,17 +274,21 @@ const projectCatalog = [
     summary:
       "A real-time Northern Cardinal call synthesizer running on an RP2040 microcontroller.",
     impact: "Interrupt-driven audio synthesis",
+    overview:
+      "We recreated a Northern Cardinal’s call on an RP2040 microcontroller. A keypad lets you play individual sounds, record a sequence, and hear the synthesizer play it back.",
     bullets: [
-      "Concepts: digital sound synthesis, frequency variation, amplitude envelopes, and timed audio sequences.",
-      "Engineering focus: keep audio timing deterministic while handling user interaction.",
-      "Outcome: interactive Northern Cardinal call synthesis with keypad-controlled sequence playback and recording."
+      "Studied pitch changes and timing in a spectrogram of the call.",
+      "Shaped the volume of each sound to avoid audible clicks.",
+      "Kept the keypad responsive during audio playback."
+    ],
+    moreDetails: [
+      "The shape of a pitch sweep helps distinguish a birdcall from a series of beeps. We traced those curves in the spectrogram and used them to model how the frequency changes during each part of the call.",
+      "The microcontroller also had to deliver samples to an external audio converter at regular intervals. We used an oscilloscope to check the output timing while testing the interactive controls."
     ],
     tools: ["RP2040", "Embedded C", "DSP", "SPI"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/birdsong-synthesizer.png",
     imageAlt: "Spectrogram of a Northern Cardinal call used for the birdsong synthesizer",
-    detail:
-      "We built a real-time synthesizer that recreates a Northern Cardinal call on an RP2040 microcontroller. Birdsong provides a useful audio-design problem because its recognizable character depends on changes in pitch, amplitude, and timing rather than a single steady tone. The project connects digital signal processing with embedded scheduling: generating a convincing sound also requires delivering samples consistently while accepting user input. The synthesizer supports playable and recordable sequences through a keypad, with audio sent to an external DAC. It demonstrates how limited embedded hardware can produce structured, expressive sound without relying on a prerecorded audio track.",
     visual: "audio",
     tone: "orange"
   },
@@ -265,18 +301,22 @@ const projectCatalog = [
     summary:
       "An infrared-sensor basketball scoring system built around an interrupt-driven finite-state machine.",
     impact: "Reliable event detection",
+    overview:
+      "We built a basketball hoop that keeps score during timed shooting rounds. An infrared beam detects the ball, and the player gets immediate feedback through the display, lights, and buzzer.",
     bullets: [
-      "Concepts: embedded sensing, event-driven control, and representing real-world interactions as system states.",
-      "Engineering focus: account for noisy or repeated sensor events while keeping feedback responsive.",
-      "User experience: communicate detected events through the display, indicator lights, and audio."
+      "Added a three-second countdown before play starts.",
+      "Supported adjustable round lengths with a 30-second default.",
+      "Displayed the score and remaining time together on an LCD."
+    ],
+    moreDetails: [
+      "A ball can interrupt the beam across several sensor readings. The challenge was to count that passage as one basket while staying ready for the next shot.",
+      "We tested the sensor, buttons, display, and sound individually before running full games. A separate state for each phase of play helped keep the timer, scoring, and feedback in sync from countdown to final score."
     ],
     tools: ["FRDM-KL46Z", "C", "Sensors", "FSM"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/basketball-hardware.jpg",
     imageAlt: "FRDM-KL46Z basketball scoring tracker hardware and break-beam circuit",
     website: "https://pages.github.coecis.cornell.edu/ece3140-sp2025/kab472-mss464/",
-    detail:
-      "We built an embedded basketball scoring tracker that turns infrared sensor events into a useful, understandable score display. The challenge is distinguishing a genuine scoring event from incidental changes in the sensor signal, rather than simply counting every interruption. This makes the project an exercise in event-driven programming, state-based behavior, and reliable interaction with the physical world. The microcontroller coordinates sensing with visual and audio feedback so users can immediately understand the system state. The result is an event-driven scoring system with LCD, LED, and sound feedback, connecting reliable detection with a clear and immediate response for the player.",
     visual: "sensor",
     tone: "blue",
     href: "https://github.com/mdshad10/Smart-Basketball-Hoop-Embedded-Systems"
@@ -290,18 +330,22 @@ const projectCatalog = [
     summary:
       "A two-wheeled robot using real-time feedback control, wireless tuning, and gesture-based motion commands.",
     impact: "Stable balancing for 15+ minutes",
+    overview:
+      "We built a two-wheeled robot that moves its wheels to stay upright. It can respond to wireless gestures while its balance controller keeps correcting for changes in tilt.",
     bullets: [
-      "Concepts: feedback stability, sensor fusion, and the interaction between sensing, computation, and actuation.",
-      "Engineering focus: maintain predictable control timing while supporting wireless interaction.",
-      "User experience: live parameter tuning through a Pico W web interface and wireless gesture commands."
+      "Combined accelerometer and gyroscope readings to estimate tilt.",
+      "Ran the balance controller at 1.2 kHz.",
+      "Built a Pico W web interface for live tuning."
+    ],
+    moreDetails: [
+      "The gyroscope tracks rapid rotation well, but small measurement errors can accumulate over time. The accelerometer provides a reference for upright, though wheel motion can disturb that reading. Combining the two gives the controller a steadier estimate.",
+      "The wireless interface let us watch how the robot responded to tuning changes during a run. We could see the difference between a quick recovery and repeated rocking around the balance point."
     ],
     tools: ["RP2040", "PID Control", "IMU", "Wi-Fi"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/self-balancing-robot.png",
     imageAlt: "CAD assembly of the two-wheeled self-balancing robot",
     website: "https://ece4760.github.io/Projects/Fall2025/sjb336_jg244_mss464/index.html",
-    detail:
-      "We built a two-wheeled robot that must continually correct its motion to remain upright. The project connects feedback control with the practical challenges of noisy sensors, motor response, and consistent execution timing. Balancing depends on estimating motion well enough to make useful corrections while avoiding unstable reactions to imperfect measurements. A wireless interface supports live tuning, and gesture-based commands extend the system from a balancing experiment into an interactive robot. The completed platform ran a 1.2 kHz control loop and demonstrated stable balancing for more than 15 minutes, providing a sustained operating result alongside the control-loop rate.",
     visual: "sensor",
     tone: "blue"
   },
@@ -314,17 +358,21 @@ const projectCatalog = [
     summary:
       "A streaming shift-and-add multiplier optimized to skip zero runs and terminate as soon as computation completes.",
     impact: "Variable-latency early termination",
+    overview:
+      "We compared two hardware multipliers that produce the same integer product on different schedules. One always takes a fixed number of cycles, while the other adapts to the values it receives.",
     bullets: [
-      "Concepts: iterative arithmetic, input-dependent latency, and the tradeoff between regular timing and efficiency.",
-      "System integration: coordinate computation with streaming requests, responses, and backpressure.",
-      "Validation: use directed, randomized, and corner-case tests to check correctness across operand patterns."
+      "Compared cycle counts across different input patterns.",
+      "Checked products with targeted, random, and edge-case inputs.",
+      "Tested how the multiplier handled delays in the surrounding system."
+    ],
+    moreDetails: [
+      "Some pairs of numbers require fewer useful arithmetic steps than others. The potential savings depend on which values a program multiplies most often, so the distribution of inputs matters when comparing the designs.",
+      "Variable timing also changes how the multiplier interacts with other hardware. A result may be ready before the next component can accept it. We checked that products stayed correct through those pauses."
     ],
     tools: ["Verilog", "FSM", "RTL", "Verification"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/integer-multiplier.png",
     imageAlt: "Variable-latency iterative integer multiplier datapath",
-    detail:
-      "We compared fixed-latency and variable-latency integer multipliers to explore the relationship between workload characteristics and hardware efficiency. A fixed schedule is simple to reason about, but some inputs do not require the same amount of useful work as others. A variable-latency design can respond to that difference, at the cost of more involved coordination between computation and control. The project also considers how a unit with changing completion times fits into a streaming system. Our alternative supported early termination, avoiding unnecessary cycles on suitable operands. The result is input-dependent efficiency rather than a single speedup number that applies to every multiplication.",
     visual: "cpu",
     tone: "violet"
   },
@@ -337,17 +385,21 @@ const projectCatalog = [
     summary:
       "A two-way set-associative, write-back cache with LRU replacement for the TinyRV2 processor.",
     impact: "Up to 70% lower access latency",
+    overview:
+      "We compared two cache designs for the TinyRV2 processor to see how memory access patterns affect speed. The two-way cache gives frequently reused data more places to stay close to the processor.",
     bullets: [
-      "Concepts: locality, associativity, replacement policy, and average memory access latency.",
-      "Engineering focus: manage cached data correctly while balancing lookup flexibility and control complexity.",
-      "Evaluation: compare miss behavior and access latency across patterns, not just a single best-case result."
+      "Compared a direct-mapped cache with a two-way write-back cache.",
+      "Measured cache misses and average access time across several patterns.",
+      "Saw the largest improvement on one loop, with little change for sequential reads."
+    ],
+    moreDetails: [
+      "Two frequently used addresses can compete for the same slot in a direct-mapped cache. Alternating between them can evict useful data on every access. A two-way cache can keep both blocks available together.",
+      "That difference matters especially in a blocking cache, where a miss holds up later requests. A loop that repeatedly revisits the same data has more to gain than a single pass through an array."
     ],
     tools: ["SystemVerilog", "Caches", "LRU", "Memory"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/blocking-cache.png",
     imageAlt: "Two-way set-associative blocking cache datapath",
-    detail:
-      "We compared direct-mapped and two-way set-associative caches to study how a memory hierarchy affects processor performance. A cache can make repeated accesses faster, but its organization determines which data can remain available together. The project examines locality, conflict misses, and the costs of moving data between the cache and memory. Benchmarking the alternatives made the benefit of associativity visible rather than assuming that a more flexible organization must always be better. One loop achieved up to 70% lower access latency, while simpler sequential workloads showed little change. The improvement therefore depends on the access pattern and opportunities for reuse.",
     visual: "tpu",
     tone: "lime"
   },
@@ -360,17 +412,21 @@ const projectCatalog = [
     summary:
       "A real-time RP2040 simulation visualizing the Gaussian distribution created by repeated Bernoulli trials.",
     impact: "30 FPS VGA simulation",
+    overview:
+      "We simulated a Galton board on an RP2040. As balls bounce through rows of pegs, a live histogram shows how many individual paths add up to a bell-shaped distribution.",
     bullets: [
-      "Concepts: repeated Bernoulli trials, probability distributions, and the relationship between individual events and aggregate behavior.",
-      "Engineering focus: share embedded resources across simulation, display updates, audio, and user input.",
-      "User experience: explore the distribution through adjustable simulation parameters and immediate visual feedback."
+      "Added controls for ball count and bounciness.",
+      "Played collision sounds while the simulation ran.",
+      "Simulated up to 6,969 balls in single-color mode with the processor overclocked to 250 MHz."
+    ],
+    moreDetails: [
+      "There are many ways for a ball to finish near the middle of the board and relatively few ways to reach an edge. Watching the bins fill makes it easy to see why the center grows faster.",
+      "The microcontroller shared its time between collision calculations, VGA output, sound, and controls. We compared how much work it could handle per frame as the number of moving balls increased."
     ],
     tools: ["RP2040", "VGA", "DMA", "SPI DAC"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/galton-board.png",
     imageAlt: "Real-time VGA Digital Galton Board simulation and distribution histogram",
-    detail:
-      "We created an interactive digital Galton Board on the RP2040 to make a statistical idea visible in real time. Repeated left-or-right interactions produce a distribution across the board, and the accumulated histogram reveals how many small random events can form a recognizable overall pattern. The project combines simulation, graphics, sound, and physical controls on a resource-limited microcontroller. That combination makes responsiveness as important as the underlying statistical model. The system achieved a 30 FPS VGA simulation with a live histogram and collision audio, while exposing controls for ball count and bounciness so users could explore the behavior directly.",
     visual: "sensor",
     tone: "orange"
   },
@@ -383,15 +439,19 @@ const projectCatalog = [
     summary:
       "A one-degree-of-freedom helicopter platform using deterministic PID control and IMU sensor fusion.",
     impact: "1 kHz closed-loop control",
+    overview:
+      "We built a fan-driven arm that tracks a target angle. The controller adjusts thrust as the arm moves, and a live display shows how quickly it reaches and holds each new position.",
     bullets: [
-      "Concepts: closed-loop control, sensor fusion, and the balance between responsiveness and stable motion.",
-      "Engineering focus: coordinate sensing, control updates, and motor actuation at a predictable rate.",
-      "User experience: inspect motion through live visualization and explore controller behavior through adjustable gains."
+      "Combined motion sensor readings to estimate the arm’s angle.",
+      "Added live controller tuning and a VGA display.",
+      "Measured settling times of 1.03 to 1.25 seconds for angle changes after startup."
+    ],
+    moreDetails: [
+      "The arm keeps moving for a short time after the motor changes speed. A strong correction can bring it close to the target quickly but also carry it past the desired angle. We watched that tradeoff on the live display.",
+      "In a 20-second test, the arm first settled in 1.72 seconds. We logged the next three angle changes separately to compare tracking performance once the system was running."
     ],
     tools: ["RP2040", "PID", "IMU", "PWM"],
     filters: ["Embedded Systems / Microcontrollers"],
-    detail:
-      "We built a one-degree-of-freedom helicopter platform to study feedback control in a physical system. A motor-driven fan changes the angle of a constrained arm, while motion sensing provides feedback about how the platform responds. The project connects sensor quality, control behavior, and actuator response: a useful controller needs consistent timing as well as a meaningful estimate of the system state. Live visualization and adjustable gains make those relationships observable during experiments. The platform ran a 1 kHz closed-loop controller, with sensor fusion, serial tuning, and VGA feedback supporting investigation of tracking behavior and stability.",
     visual: "audio",
     tone: "blue"
   }
@@ -534,6 +594,8 @@ const skillCategories = [
       "Pipelining",
       "FSMs",
       "Timing Closure",
+      "Fixed-Point DSP",
+      "AXI Interfaces",
       "Synthesis"
     ]
   },
@@ -543,6 +605,10 @@ const skillCategories = [
       "Intel Quartus Prime",
       "Xilinx Vivado",
       "LTspice",
+      "ModelSim",
+      "SignalTap",
+      "Cadence",
+      "Parasitic Extraction",
       "Static Timing Analysis",
       "Cyclone V FPGA",
       "AutoCAD",
@@ -949,6 +1015,7 @@ function ProjectGraphic({ type }) {
 }
 
 function ProjectCard({ project }) {
+  const moreDetailsRef = useRef(null);
   const dialogRef = useRef(null);
   const learnMoreRef = useRef(null);
   const detailId = useId();
@@ -957,6 +1024,7 @@ function ProjectCard({ project }) {
 
   function openDetails() {
     dialogRef.current?.showModal();
+    if (dialogRef.current) dialogRef.current.scrollTop = 0;
     setDetailsOpen(true);
   }
 
@@ -995,7 +1063,11 @@ function ProjectCard({ project }) {
         id={detailId}
         ref={dialogRef}
         aria-labelledby={`${detailId}-title`}
-        onClose={() => { setDetailsOpen(false); learnMoreRef.current?.focus({ preventScroll: true }); }}
+        onClose={() => {
+          setDetailsOpen(false);
+          if (moreDetailsRef.current) moreDetailsRef.current.open = false;
+          learnMoreRef.current?.focus({ preventScroll: true });
+        }}
         onClick={(event) => {
           if (event.target !== event.currentTarget) return;
           const bounds = event.currentTarget.getBoundingClientRect();
@@ -1006,12 +1078,18 @@ function ProjectCard({ project }) {
         <div className="project-card-back-copy">
           <p className="project-detail-category">{project.category}</p>
           <h3 id={`${detailId}-title`}>{project.title}</h3>
-          <p>{project.detail || project.summary}</p>
-          {project.image && <img className="project-detail-image" src={project.image} alt={project.imageAlt} loading="lazy" />}
-          <p className="project-detail-result">{project.impact}</p>
+          <p>{project.overview}</p>
           <ul className="project-detail-bullets">{project.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
-          <p>{project.tools.join(" · ")}</p>
-          {projectLink && <a className="project-detail-link" href={projectLink} target="_blank" rel="noreferrer">{project.report ? "Read report (PDF)" : "Visit project"} <ArrowUpRight size={18} aria-hidden="true" /></a>}
+          <p className="project-detail-result">{project.impact}</p>
+          <details className="project-more-details" ref={moreDetailsRef}>
+            <summary>More details</summary>
+            <div className="project-extra-copy">
+              {project.moreDetails.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              {project.image && <img className="project-detail-image" src={project.image} alt={project.imageAlt} loading="lazy" />}
+              <p>{project.tools.join(" · ")}</p>
+              {projectLink && <a className="project-detail-link" href={projectLink} target="_blank" rel="noreferrer">{project.report ? "Read report (PDF)" : "Visit project"} <ArrowUpRight size={18} aria-hidden="true" /></a>}
+            </div>
+          </details>
         </div>
       </dialog>
     </article>

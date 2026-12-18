@@ -2451,7 +2451,7 @@ body { letter-spacing: -0.01em; }
 }
 
 .site-header .desktop-nav a {
-  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
   letter-spacing: 0;
   line-height: 1.4;
 }
@@ -2718,3 +2718,19 @@ body { letter-spacing: -0.01em; }
   .module-heading h2 { max-width: 100%; }
   .projects .filter-pills { width: 100%; min-width: 0; max-width: 100%; }
 }
+
+/* Optional depth inside the existing project dialog. */
+.project-more-details { width: 100%; }
+.project-more-details > summary {
+  display: list-item;
+  width: fit-content;
+  padding-block: 12px;
+  color: #0066cc;
+  font: inherit;
+  cursor: pointer;
+  list-style: disclosure-closed inside;
+}
+.project-more-details[open] > summary { list-style-type: disclosure-open; }
+.project-more-details > summary:hover { text-decoration: underline; }
+.project-more-details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.project-extra-copy { display: flex; flex-direction: column; gap: 24px; padding-top: 12px; }

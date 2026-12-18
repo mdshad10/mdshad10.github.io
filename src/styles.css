@@ -198,27 +198,8 @@ footer,
   transition: color 0.25s ease;
 }
 
-.desktop-nav a::before {
-  position: absolute;
-  top: 50%;
-  left: -10px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  content: "";
-  background: var(--accent);
-  opacity: 0;
-  transform: translateY(-50%) scale(0);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
 .desktop-nav a:hover {
   color: var(--ink);
-}
-
-.desktop-nav a:hover::before {
-  opacity: 1;
-  transform: translateY(-50%) scale(1);
 }
 
 .menu-toggle {
