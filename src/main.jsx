@@ -16,6 +16,8 @@ import {
   Menu,
   Plus,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import heroImage from "../IMG_0005.JPG";
 import fraudPresentationImage from "../assets/media/ai-fraud-presentation.jpg";
@@ -1262,24 +1264,85 @@ function Coursework() {
   );
 }
 
+function ResumeLinks() {
+  const pdf = "/assets/resume/Md_Shad_Resume.pdf";
+
+  return (
+    <div className="resume-actions">
+      <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label="Open PDF of resume in a new tab">
+        Open PDF <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+      <a href={pdf} download aria-label="Download resume PDF">
+        Download <Download size={18} aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
 function Resume() {
-  const pdf = "/assets/resume/Md_Shad_Hardware.pdf";
+  const dialogRef = useRef(null);
+  const thumbnailRef = useRef(null);
+  const pageRef = useRef(null);
+  const [zoomed, setZoomed] = useState(false);
 
   return (
     <section id="resume" className="resume" aria-labelledby="resume-heading">
       <div className="section-shell">
         <div className="module-heading">
-          <h2 id="resume-heading">Hardware Resume</h2>
+          <h2 id="resume-heading">Resume</h2>
         </div>
-        <div className="resume-actions">
-          <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label="View hardware resume PDF in a new tab">
-            View PDF <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-          <a href={pdf} download aria-label="Download hardware resume PDF">
-            Download <Download size={18} aria-hidden="true" />
-          </a>
-        </div>
+        <button
+          type="button"
+          ref={thumbnailRef}
+          className="resume-thumbnail"
+          aria-haspopup="dialog"
+          aria-label="Enlarge resume preview"
+          onClick={() => {
+            dialogRef.current.showModal();
+            pageRef.current.scrollTo(0, 0);
+          }}
+        >
+          <img src="/assets/resume/thumbnail.png" width="612" height="792" alt="" loading="lazy" />
+          <span><ZoomIn size={22} aria-hidden="true" /></span>
+        </button>
+        <ResumeLinks />
       </div>
+      <dialog
+        ref={dialogRef}
+        className="resume-preview"
+        aria-label="Resume preview"
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        onClose={() => {
+          setZoomed(false);
+          thumbnailRef.current.focus({ preventScroll: true });
+        }}
+      >
+        <div className="resume-toolbar">
+          <ResumeLinks />
+          <button
+            type="button"
+            aria-label={zoomed ? "Fit resume to width" : "Zoom in"}
+            onClick={() => setZoomed(!zoomed)}
+          >
+            {zoomed ? <ZoomOut aria-hidden="true" /> : <ZoomIn aria-hidden="true" />}
+          </button>
+          <button type="button" autoFocus aria-label="Close resume preview" onClick={() => dialogRef.current.close()}>
+            <X aria-hidden="true" />
+          </button>
+        </div>
+        <div className="resume-page" ref={pageRef} tabIndex={0} role="region" aria-label="Resume page">
+          <img
+            className={zoomed ? "is-zoomed" : ""}
+            src="/assets/resume/preview.png"
+            width="1836"
+            height="2376"
+            alt="Md Shad’s one-page resume. Open the PDF for selectable text and links."
+            loading="lazy"
+          />
+        </div>
+      </dialog>
     </section>
   );
 }
