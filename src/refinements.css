@@ -366,16 +366,6 @@
   }
 }
 
-@media (max-width: 760px) {
-  .hero-media-controls {
-    top: 104px;
-    right: 18px;
-    bottom: auto;
-    left: auto;
-    transform: none;
-  }
-}
-
 @media (max-width: 620px) {
   .site-header {
     min-height: 126px;
@@ -399,39 +389,6 @@
 
   .site-header .desktop-nav a {
     font-size: 0.66rem;
-    text-align: left;
-  }
-
-  .hero-media-controls {
-    top: 144px;
-    right: 16px;
-    left: 16px;
-    width: auto;
-    align-items: center;
-  }
-
-  .hero-hello {
-    top: 188px;
-  }
-
-  .hero .hero-martin-content h1 {
-    top: 236px;
-  }
-
-  .hero-martin-meta {
-    right: 18px;
-    bottom: 28px;
-    left: 18px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    justify-items: start;
-  }
-
-  .hero-martin-meta .hero-role {
-    max-width: 340px;
-    justify-self: start;
-    font-size: 1.7rem;
     text-align: left;
   }
 
@@ -638,18 +595,6 @@
     font-size: 0.98rem;
   }
 
-  .hero-media-controls {
-    top: 164px;
-  }
-
-  .hero-hello {
-    top: 210px;
-  }
-
-  .hero .hero-martin-content h1 {
-    top: 252px;
-  }
-
   .projects .filter-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -723,18 +668,6 @@
 
   .site-header .desktop-nav a {
     font-size: 0.7rem;
-  }
-
-  .hero-media-controls {
-    top: 144px;
-  }
-
-  .hero-hello {
-    top: 188px;
-  }
-
-  .hero .hero-martin-content h1 {
-    top: 236px;
   }
 
   .projects .filter-pills {
@@ -1066,11 +999,6 @@ body.mobile-menu-open {
     height: 100%;
   }
 
-  .hero-media-controls button {
-    width: 44px;
-    height: 44px;
-  }
-
   .about-layout,
   .experience-groups,
   .skill-groups,
@@ -1208,57 +1136,6 @@ body.mobile-menu-open {
     font-size: 0.78rem;
   }
 
-  .hero-media-controls {
-    top: 88px;
-    right: var(--page-pad);
-    left: var(--page-pad);
-    width: auto;
-    align-items: center;
-  }
-
-  .hero-media-controls > span {
-    max-width: min(72vw, 260px);
-  }
-
-  .hero-hello {
-    top: 146px;
-    left: var(--page-pad);
-    font-size: clamp(1.15rem, 5vw, 1.35rem);
-  }
-
-  .hero .hero-martin-content h1 {
-    top: 190px;
-    right: var(--page-pad);
-    left: var(--page-pad);
-    max-width: calc(100% - (2 * var(--page-pad)));
-    font-size: clamp(4rem, 21vw, 6.4rem);
-    line-height: 0.78;
-  }
-
-  .hero .hero-name-line > span,
-  .hero-typed-slot,
-  .hero-typed-live {
-    white-space: nowrap;
-  }
-
-  .hero-martin-meta {
-    right: var(--page-pad);
-    bottom: 24px;
-    left: var(--page-pad);
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .hero-martin-meta > div:first-child {
-    font-size: 0.66rem;
-    white-space: normal;
-  }
-
-  .hero-martin-meta .hero-role {
-    max-width: 100%;
-    font-size: clamp(1.55rem, 8vw, 2rem);
-  }
-
   .intro,
   .experience,
   .projects,
@@ -1351,10 +1228,6 @@ body.mobile-menu-open {
 
   .projects .filter-pills button:first-child {
     grid-column: auto;
-  }
-
-  .hero .hero-martin-content h1 {
-    font-size: clamp(3.75rem, 20vw, 4.75rem);
   }
 
   .mobile-nav a {
@@ -1612,14 +1485,6 @@ body.mobile-menu-open {
 }
 
 @media (max-width: 620px) {
-  .hero-hello {
-    top: 172px;
-  }
-
-  .hero .hero-martin-content h1 {
-    top: 218px;
-  }
-
   .project-graphic {
     margin-bottom: 0;
   }
@@ -1859,14 +1724,6 @@ body:has(.project-details-dialog[open]) {
 }
 
 @media (max-width: 620px) {
-  .site-header { min-height: 60px; }
-  .hero, .hero-martin-content { min-height: max(400px, 65dvh); }
-  .hero-media-controls { top: 70px; bottom: auto; }
-  .hero-hello { top: 145px; font-size: 1.05rem; }
-  .hero .hero-martin-content h1 { top: 183px; font-size: clamp(3.6rem, 18vw, 5.6rem); }
-  .hero-martin-meta { bottom: 22px; gap: 10px; align-items: end; }
-  .hero-martin-meta > div:first-child { max-width: 40%; font-size: 0.55rem; }
-  .hero-martin-meta .hero-role { font-size: clamp(1.1rem, 4.8vw, 1.65rem); }
   .mobile-nav { padding-top: 80px; }
 }
 
@@ -2467,8 +2324,6 @@ body { letter-spacing: -0.01em; }
 
 @media (max-width: 620px) {
   .site-header .wordmark { font-size: 1.125rem; }
-  .hero-hello { font-size: 1.125rem; }
-  .hero-martin-meta > div:first-child { font-size: 0.625rem; }
 }
 
 /* Keep the original opening blink distinct from the final two blinks. */
@@ -2607,70 +2462,52 @@ body { letter-spacing: -0.01em; }
 /* Phone-specific reading and touch layouts; desktop styling stays intact. */
 @media (max-width: 620px) {
   :root {
-    --page-pad: 20px;
-    --section-space: 56px;
+    --page-pad: clamp(20px, 6vw, 28px);
+    --section-space: 64px;
     --card-inset: 20px;
   }
 
   html { scroll-padding-top: 24px; }
-  .site-header { min-height: 64px; padding-top: env(safe-area-inset-top, 0px); }
   .site-header .wordmark,
   .site-header .menu-toggle { min-height: 44px; display: inline-flex; align-items: center; }
   .site-header .menu-toggle { gap: 8px; padding: 8px; }
   .mobile-nav { height: 100dvh; overflow-y: auto; padding-bottom: max(24px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
   .mobile-nav a { min-height: 52px; font-size: 1.75rem; line-height: 1.3; }
 
-  .hero,
-  .hero-martin-content { min-height: max(540px, 78svh); }
-  .hero-media-controls {
-    top: calc(80px + env(safe-area-inset-top, 0px));
-    left: var(--page-pad);
-    right: var(--page-pad);
-    width: auto;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 12px;
-    transform: none;
-  }
-  .hero-media-controls > span { flex: 1; min-width: 0; font-size: 0.75rem; letter-spacing: 0; text-align: left; }
-  .hero-media-controls > div { flex-shrink: 0; }
-  .hero-media-controls button { width: 44px; height: 44px; font-size: 0.75rem; }
-  .hero-hello { top: calc(168px + env(safe-area-inset-top, 0px)); font-size: 1.25rem; }
-  .hero .hero-martin-content h1 { top: calc(216px + env(safe-area-inset-top, 0px)); font-size: clamp(3.5rem, 17vw, 5rem); line-height: 0.95; }
-  .hero-martin-meta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; bottom: max(24px, env(safe-area-inset-bottom)); }
-  .hero-martin-meta > div:first-child { max-width: none; font-size: 0.75rem; line-height: 1.5; }
-  .hero-martin-meta .hero-role { text-align: left; font-size: 1.5rem; line-height: 1.15; }
-
+  .module-heading { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
   .module-heading h2,
-  .about-content .section-heading h2 { font-size: clamp(2rem, 7.5vw, 2.5rem); line-height: 1.15; white-space: normal; }
-  .about-layout { grid-template-columns: 88px minmax(0, 1fr); gap: 20px; }
+  .about-content .section-heading h2 { max-width: 100%; font-size: clamp(2rem, 7.5vw, 2.5rem); line-height: 1.15; white-space: normal; }
+  .about-layout { grid-template-columns: 88px minmax(0, 1fr); gap: 32px 20px; }
   .about-photo { width: 88px; aspect-ratio: 4 / 5; }
   .about-content { display: contents; }
   .about-content .section-heading { align-self: center; }
-  .about-education { grid-column: 1 / -1; margin-top: 0; padding-top: 0; }
+  .about-education { grid-column: 1 / -1; margin-top: 0; padding-top: 0; border-top: 0; }
+  .about-education-heading h3 { font-size: 1.25rem; }
+  .about-education-list { margin-top: 16px; gap: 16px; }
   .about-education-card { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 20px; }
   .education-logo { width: 40px; height: 40px; }
   .about-education-card h4 { font-size: 1rem; line-height: 1.4; }
   .about-education-card p { font-size: 0.9375rem; line-height: 1.5; }
   .about-education-meta { font-size: 0.875rem; line-height: 1.5; }
 
-  .experience-groups { gap: 36px; }
-  .experience-group .experience-timeline { padding-left: 20px; }
+  .experience-groups { gap: 40px; }
+  .experience .module-heading h2 { white-space: normal; text-wrap: balance; line-height: 1.15; }
+  .experience-group .experience-timeline { gap: 32px; padding-left: 20px; }
   .experience-group .timeline-dot { left: -20px; }
-  .timeline-meta { font-size: 0.8125rem; gap: 8px 12px; line-height: 1.5; }
+  .timeline-meta { margin-bottom: 12px; font-size: 0.8125rem; gap: 8px 12px; line-height: 1.5; }
   .timeline-meta > span:first-child,
   .timeline-subrole > span { font-size: 0.875rem; }
   .timeline-card { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 16px; }
   .timeline-brand { width: 88px; min-height: 48px; }
-  .timeline-card h3 { font-size: 1.25rem; line-height: 1.3; }
+  .timeline-card h3 { font-size: 1.25rem; line-height: 1.3; text-wrap: balance; }
   .timeline-card .timeline-company { font-size: 1rem; }
-  .timeline-card ul { font-size: 0.9375rem; line-height: 1.6; }
+  .timeline-card ul { margin-top: 16px; gap: 12px; font-size: 0.9375rem; line-height: 1.6; }
   .timeline-card .timeline-type { font-size: 0.75rem; }
 
   .project-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .project-graphic,
   .project-graphic-image { aspect-ratio: 16 / 8; }
-  .project-card-copy h3 { font-size: 1.375rem; line-height: 1.2; }
+  .project-card-copy h3 { font-size: 1.375rem; line-height: 1.2; text-wrap: balance; }
   .project-card-copy p { font-size: 1rem; line-height: 1.5; }
   .project-result { margin-top: 16px; }
   .project-result strong { font-size: 0.9375rem; }
@@ -2689,9 +2526,9 @@ body { letter-spacing: -0.01em; }
   .skill-group-heading h3 { font-size: 1.125rem; line-height: 1.4; }
   .skill-group .skill-list { gap: 8px; }
   .skill-list span { font-size: 0.875rem; padding: 8px 10px; line-height: 1.4; }
-  .coursework-grid { gap: 12px; }
-  .coursework-card { padding: 16px 12px; min-height: 112px; }
-  .coursework-card h3 { font-size: 1rem; line-height: 1.4; }
+  .coursework-grid { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 16px; }
+  .coursework-card { padding: 20px 12px; min-height: 80px; }
+  .coursework-card h3 { font-size: 1rem; line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance; }
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
   .contact-info-card { padding: 20px; }
   .contact-info-card p { font-size: 1rem; }
@@ -2699,8 +2536,164 @@ body { letter-spacing: -0.01em; }
   .contact-message { contain: none; padding: 24px; }
   .contact-message h3 { font-size: 1.75rem; }
   .contact-message > p { font-size: 1rem; line-height: 1.6; }
-  .contact-message .contact-button { width: 100%; min-height: 48px; font-size: 1rem; }
+  .contact-message .contact-button { width: 100%; min-height: 48px; justify-content: center; font-size: 1rem; }
   .contact footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+/* Keep the photo clear above a single, bottom-aligned introduction. */
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1024px) and (max-height: 540px) {
+  .site-header {
+    min-height: calc(76px + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .site-header .menu-toggle { padding-right: 0; }
+  .mobile-nav { justify-content: safe center; }
+  .mobile-nav a { letter-spacing: -0.03em; }
+
+  .hero { min-height: 0; }
+  .hero-background { object-position: 56% center; }
+  .hero-image-overlay {
+    background: linear-gradient(180deg, rgb(0 0 0 / 55%), rgb(0 0 0 / 5%) 24%, rgb(0 0 0 / 20%) 45%, rgb(0 0 0 / 76%) 76%, rgb(0 0 0 / 88%));
+  }
+
+  .hero-martin-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 94vh;
+    min-height: 94svh;
+    padding-block: calc(180px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-hello,
+  .hero .hero-martin-content h1,
+  .hero-martin-meta,
+  .hero-media-controls {
+    position: static;
+    transform: none;
+  }
+
+  .hero-hello { font-size: clamp(1.125rem, 4.8vw, 1.5rem); }
+  .hero .hero-martin-content h1 {
+    max-width: none;
+    margin-block: 4px 16px;
+    font-size: clamp(3.5rem, 18vw, 6.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+  }
+  .hero .hero-name-line { padding: 0; }
+  .hero .hero-name-line > span { white-space: nowrap; }
+
+  .hero-martin-meta {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .hero-martin-meta > div:first-child {
+    max-width: none;
+    color: #e5e5ea;
+    font-size: clamp(0.9375rem, 3.8vw, 1.125rem);
+    line-height: 1.5;
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: normal;
+  }
+  .hero-martin-meta .hero-role {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+    max-width: none;
+    font-size: clamp(1.125rem, 5.1vw, 1.625rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .hero-media-controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(28px, 6svh, 64px);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .hero-media-controls > span {
+    font-size: inherit;
+    max-width: none;
+    white-space: normal;
+    overflow: visible;
+    text-wrap: balance;
+  }
+  .hero-media-controls > div {
+    flex-shrink: 0;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* The visible slide indicators sit inside full-size touch targets. */
+  .hero-media-controls button,
+  .hero-media-controls button.active {
+    transition: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 0;
+    background: none;
+  }
+  .hero-media-controls button::after {
+    content: "";
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 38%);
+    transition: background-color 180ms ease;
+  }
+  .hero-media-controls button.active::after { background: white; }
+  .hero-media-controls button:focus-visible { outline: 2px solid white; }
+}
+
+/* Reserve the right side for the slideshow when the phone is sideways. */
+@media (min-width: 560px) and (max-width: 900px) and (max-height: 540px),
+       (pointer: coarse) and (min-width: 901px) and (max-width: 1024px) and (max-height: 540px) {
+  .site-header { min-height: 60px; }
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    align-content: safe center;
+    padding-block: 76px 20px;
+  }
+  .mobile-nav > span { grid-column: 1 / -1; margin-bottom: 16px; }
+  .mobile-nav a { font-size: 1.5rem; min-height: 48px; line-height: 1.2; }
+  .mobile-nav a:last-child { border-bottom: 0; }
+  .hero-martin-content {
+    min-height: 100svh;
+    padding-top: 80px;
+    padding-right: calc(var(--page-pad) + 208px);
+  }
+  .hero-hello { font-size: 1.125rem; }
+  .hero .hero-martin-content h1 { font-size: min(12vw, 18svh); margin-bottom: 12px; }
+  .hero-martin-meta .hero-role { font-size: 1.125rem; }
+  .hero-martin-meta > div:first-child { font-size: 0.9375rem; }
+  .hero-media-controls {
+    position: absolute;
+    inset: auto var(--page-pad) 16px auto;
+    flex-direction: column;
+    gap: 0;
+    width: 176px;
+    text-align: center;
+  }
 }
 
 /* Touch devices have no sticky hover elevation or scale. */
@@ -2713,9 +2706,9 @@ body { letter-spacing: -0.01em; }
   .contact-message:hover { transform: none; box-shadow: var(--card-shadow); }
 }
 
-@media (max-width: 620px) {
-  .module-heading { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
-  .module-heading h2 { max-width: 100%; }
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1024px) {
+  .projects .module-heading { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .projects .module-heading h2 { max-width: 100%; }
   .projects .filter-pills { width: 100%; min-width: 0; max-width: 100%; }
 }
 
