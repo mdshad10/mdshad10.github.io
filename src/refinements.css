@@ -692,6 +692,7 @@ body {
 #projects,
 #skills,
 #coursework,
+#resume,
 #contact {
   scroll-margin-top: 94px;
 }
@@ -730,6 +731,7 @@ body {
 .projects,
 .skills,
 .coursework,
+.resume,
 .contact {
   padding-top: var(--section-space);
   padding-bottom: var(--section-space);
@@ -2459,6 +2461,35 @@ body { letter-spacing: -0.01em; }
   .project-card-bottom { padding-block: 12px; }
 }
 
+.resume { background: var(--paper-warm); }
+.resume .module-heading h2 { margin: 0; text-wrap: balance; }
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+.resume-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0066cc;
+}
+.resume-actions a[target] {
+  padding-inline: 24px;
+  border-radius: 999px;
+  color: white;
+  background: var(--accent);
+}
+.resume-actions a[target]:hover { background: #0066cc; }
+.resume-actions a[download]:hover { text-decoration: underline; }
+
 /* Phone-specific reading and touch layouts; desktop styling stays intact. */
 @media (max-width: 620px) {
   :root {
@@ -2674,7 +2705,7 @@ body { letter-spacing: -0.01em; }
     align-content: safe center;
     padding-block: 76px 20px;
   }
-  .mobile-nav > span { grid-column: 1 / -1; margin-bottom: 16px; }
+  .mobile-nav > span { display: none; }
   .mobile-nav a { font-size: 1.5rem; min-height: 48px; line-height: 1.2; }
   .mobile-nav a:last-child { border-bottom: 0; }
   .hero-martin-content {

@@ -11,6 +11,7 @@ import {
   BriefcaseBusiness,
   CircuitBoard,
   Cpu,
+  Download,
   Github,
   Menu,
   Plus,
@@ -38,6 +39,7 @@ const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Coursework", href: "#coursework" },
+  { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" }
 ];
 
@@ -1260,6 +1262,28 @@ function Coursework() {
   );
 }
 
+function Resume() {
+  const pdf = "/assets/resume/Md_Shad_Hardware.pdf";
+
+  return (
+    <section id="resume" className="resume" aria-labelledby="resume-heading">
+      <div className="section-shell">
+        <div className="module-heading">
+          <h2 id="resume-heading">Hardware Resume</h2>
+        </div>
+        <div className="resume-actions">
+          <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label="View hardware resume PDF in a new tab">
+            View PDF <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+          <a href={pdf} download aria-label="Download hardware resume PDF">
+            Download <Download size={18} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   const contactCards = [
     { label: "Email", value: "mss464@cornell.edu", href: "mailto:mss464@cornell.edu" },
@@ -1315,6 +1339,7 @@ function App() {
         <Projects />
         <Skills />
         <Coursework />
+        <Resume />
         <Contact />
       </main>
     </div>
