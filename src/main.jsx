@@ -6,11 +6,6 @@ import {
   useReducedMotion
 } from "framer-motion";
 import {
-  ArrowUpRight,
-  BookOpen,
-  BriefcaseBusiness,
-  CircuitBoard,
-  Cpu,
   Download,
   Github,
   Menu,
@@ -54,14 +49,11 @@ const heroMedia = [
 
 const projectCatalog = [
   {
-    number: "01",
     rank: 5,
     title: "Hardware ODE Solver",
-    category: "FPGA / Hardware–Software Co-Design",
-    period: "Jan 2026 to Feb 2026",
     summary:
-      "A fixed-point FPGA solver for the Lorenz system with HPS control and real-time VGA visualization.",
-    impact: "Real-time chaotic-system integration",
+      "An FPGA traces the Lorenz system on a VGA display as you adjust the starting conditions.",
+    impact: "Three simultaneous views of the Lorenz attractor",
     overview:
       "We built an interactive simulation of the Lorenz system. Change the starting point slightly and watch two initially similar paths diverge as the FPGA calculates the motion.",
     bullets: [
@@ -77,18 +69,14 @@ const projectCatalog = [
     filters: ["FPGA"],
     image: "/assets/projects/hardware-ode-solver.jpg",
     imageAlt: "Lorenz attractors rendered by the hardware ODE solver",
-    visual: "tpu",
     tone: "lime"
   },
   {
-    number: "02",
     rank: 9,
     title: "Mandelbrot Set Visualizer",
-    category: "Parallel FPGA Rendering",
-    period: "Feb 2026 to Mar 2026",
     summary:
       "An interactive 640×480 Mandelbrot renderer using parallel fixed-point iterator pipelines and on-chip memory.",
-    impact: "43 parallel iterators · 20 ms frame",
+    impact: "20 ms per frame with 43 parallel iterators",
     overview:
       "We built an FPGA renderer that lets you pan and zoom through the Mandelbrot set. Several parts of the image take shape at once as the hardware calculates pixels in parallel.",
     bullets: [
@@ -104,17 +92,13 @@ const projectCatalog = [
     filters: ["FPGA"],
     image: "/assets/projects/mandelbrot-visualizer.jpg",
     imageAlt: "Mandelbrot set rendered on the FPGA-driven VGA display",
-    visual: "cpu",
     tone: "violet"
   },
   {
-    number: "03",
     rank: 10,
     title: "Multiprocessor Drum Synthesis",
-    category: "FPGA Audio / Physical Modeling",
-    period: "Mar 2026",
     summary:
-      "A hardware-accelerated physical-modeling synthesizer that solves a damped 2D wave equation in real time.",
+      "An FPGA models waves across a vibrating membrane to synthesize the sound of a drum.",
     impact: "12,800 nodes at 48 kHz",
     overview:
       "We built a digital drum that generates sound by simulating a vibrating membrane. Each strike sends waves across a grid of connected points, and their motion determines what you hear.",
@@ -131,18 +115,14 @@ const projectCatalog = [
     filters: ["FPGA"],
     image: "/assets/projects/multiprocessor-drum-synthesis.jpg",
     imageAlt: "Labeled DE1-SoC controls for the multiprocessor drum synthesizer",
-    visual: "audio",
     tone: "orange"
   },
   {
-    number: "04",
     rank: 1,
     title: "Ultra-Low-Latency Shack–Hartmann FPGA Reconstruction Engine",
-    category: "Adaptive Optics / FPGA",
-    period: "Jan 2026 to May 2026",
     summary:
-      "An ultra-low-latency, fully streaming FPGA pipeline for real-time sensor-data reconstruction.",
-    impact: "120 ns end-to-end latency",
+      "A streaming FPGA pipeline reconstructs optical wavefronts from incoming sensor pixels.",
+    impact: "120 ns from the last valid pixel to the result",
     overview:
       "We built an FPGA engine that reconstructs the shape of a light wave from Shack–Hartmann sensor measurements. In adaptive optics, the sooner that shape is known, the sooner a system can correct a distortion.",
     bullets: [
@@ -159,18 +139,14 @@ const projectCatalog = [
     image: "/assets/projects/shack-hartmann-diagnostics.png",
     imageAlt: "HCIPy and FPGA wavefront reconstruction diagnostic plots",
     website: "https://people.ece.cornell.edu/land/courses/ece5760/FinalProjects/s2026/sjb336_mss464_mjg397/sjb336_mss464_mjg397/sjb336_mss464_mjg397/index.html",
-    visual: "tpu",
     tone: "lime"
   },
   {
-    number: "05",
     rank: 3,
     title: "32 × 32 Ternary Content Addressable Memory (TCAM)",
-    category: "Full-Custom VLSI",
-    period: "Mar 2026 to May 2026",
     summary:
       "A 32×32-bit ternary content-addressable memory with fully parallel search and hierarchical priority encoding.",
-    impact: "900 ps search latency",
+    impact: "900 ps search latency in simulation",
     overview:
       "We designed a memory that finds matching entries from a search pattern. Each stored bit can represent a zero, a one, or a wildcard, so a single entry can match several patterns.",
     bullets: [
@@ -187,18 +163,14 @@ const projectCatalog = [
     image: "/assets/projects/tcam-top-level.png",
     imageAlt: "Top-level schematic for the 32 by 32 ternary content-addressable memory",
     report: "/assets/reports/tcam-final-project.pdf",
-    visual: "cpu",
     tone: "violet"
   },
   {
-    number: "06",
     rank: 2,
     title: "Multi-Core RISC-V System",
-    category: "Computer Architecture",
-    period: "Nov 2025 to Dec 2025",
     summary:
       "Single-core and four-core RISC-V systems with private L1 instruction caches and a shared banked L2 data cache.",
-    impact: "Up to 2.38× speedup",
+    impact: "2.38× speedup on the binary search benchmark",
     overview:
       "We built single-core and four-core RISC-V systems to measure when splitting a program across processors pays off. We ran the same set of small programs on both systems to compare execution time.",
     bullets: [
@@ -214,15 +186,13 @@ const projectCatalog = [
     filters: ["Computer Architecture"],
     image: "/assets/projects/multicore-riscv-system.png",
     imageAlt: "Four-core RISC-V memory and cache network architecture",
-    visual: "sensor",
     tone: "orange"
   },
   {
-    number: "07",
     rank: 4,
     title: "8×8 Mini-TPU",
-    category: "AI Hardware / FPGA",
-    period: "Research · 2025 to 2026",
+    image: "/assets/projects/mini-tpu.svg",
+    imageAlt: "Eight rows of eight connected processing elements, each performing multiply–accumulate operations",
     summary:
       "A scalable systolic-array accelerator and custom instruction interface for neural-network training and inference.",
     impact: "8×8 RTL compute array",
@@ -239,15 +209,11 @@ const projectCatalog = [
     ],
     tools: ["SystemVerilog", "FPGA", "Python", "Custom ISA"],
     filters: ["FPGA", "Research"],
-    visual: "tpu",
     tone: "blue"
   },
   {
-    number: "08",
     rank: 6,
     title: "TinyRV2 Processor",
-    category: "Computer Architecture",
-    period: "Cornell ECE",
     summary:
       "A 32-bit, five-stage RISC-V processor with full bypassing, hazard detection, and stall control.",
     impact: "Five-stage pipelined datapath",
@@ -255,28 +221,24 @@ const projectCatalog = [
       "We built two versions of a 32-bit RISC-V processor to measure how often instructions wait for earlier results. One version stalls on dependencies, while the other can forward results between pipeline stages.",
     bullets: [
       "Tested dependent instructions, branches, and memory accesses.",
-      "Compared both designs using cycles per instruction.",
-      "Reduced cycles per instruction by about 20% on a convolution benchmark."
+      "Ran the same five benchmarks on both processors.",
+      "With forwarding, binary search dropped from 2.97 to 1.38 cycles per instruction."
     ],
     moreDetails: [
       "A pipeline lets several instructions run at different stages at the same time. When one instruction needs a value that another is still producing, the processor has to decide whether it can safely continue.",
-      "Forwarding made a measurable difference in the convolution benchmark because nearby instructions often used one another’s results. The extra control logic also had to handle cases where the value was still unavailable."
+      "Binary search ran the same 1,529 instructions on both processors, but forwarding cut the time spent waiting for results. Optimized vector addition already had few stalls, so both designs averaged 1.10 cycles per instruction."
     ],
     tools: ["RISC-V", "SystemVerilog", "RTL", "Verification"],
     filters: ["Computer Architecture"],
     image: "/assets/projects/tinyrv2-pipeline.png",
     imageAlt: "Five-stage TinyRV2 processor pipeline datapath with bypass paths",
-    visual: "cpu",
     tone: "violet"
   },
   {
-    number: "09",
     rank: 15,
     title: "Birdsong Synthesizer",
-    category: "Embedded Audio / DSP",
-    period: "Real-Time Systems",
     summary:
-      "A real-time Northern Cardinal call synthesizer running on an RP2040 microcontroller.",
+      "An RP2040 synthesizes a Northern Cardinal’s call and lets you record and replay sequences on a keypad.",
     impact: "Interrupt-driven audio synthesis",
     overview:
       "We recreated a Northern Cardinal’s call on an RP2040 microcontroller. A keypad lets you play individual sounds, record a sequence, and hear the synthesizer play it back.",
@@ -293,15 +255,11 @@ const projectCatalog = [
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/birdsong-synthesizer.png",
     imageAlt: "Spectrogram of a Northern Cardinal call used for the birdsong synthesizer",
-    visual: "audio",
     tone: "orange"
   },
   {
-    number: "10",
     rank: 12,
     title: "Smart Basketball Hoop Scoring Tracker",
-    category: "Embedded Sensing",
-    period: "Hardware + Firmware",
     summary:
       "An infrared-sensor basketball scoring system built around an interrupt-driven finite-state machine.",
     impact: "Reliable event detection",
@@ -321,18 +279,14 @@ const projectCatalog = [
     image: "/assets/projects/basketball-hardware.jpg",
     imageAlt: "FRDM-KL46Z basketball scoring tracker hardware and break-beam circuit",
     website: "https://pages.github.coecis.cornell.edu/ece3140-sp2025/kab472-mss464/",
-    visual: "sensor",
     tone: "blue",
     href: "https://github.com/mdshad10/Smart-Basketball-Hoop-Embedded-Systems"
   },
   {
-    number: "11",
     rank: 11,
     title: "Self-Balancing Robot",
-    category: "Embedded Control / Robotics",
-    period: "Fall 2025",
     summary:
-      "A two-wheeled robot using real-time feedback control, wireless tuning, and gesture-based motion commands.",
+      "A two-wheeled robot balances as it responds to gesture commands and wireless tuning.",
     impact: "Stable balancing for 15+ minutes",
     overview:
       "We built a two-wheeled robot that moves its wheels to stay upright. It can respond to wireless gestures while its balance controller keeps correcting for changes in tilt.",
@@ -350,15 +304,11 @@ const projectCatalog = [
     image: "/assets/projects/self-balancing-robot.png",
     imageAlt: "CAD assembly of the two-wheeled self-balancing robot",
     website: "https://ece4760.github.io/Projects/Fall2025/sjb336_jg244_mss464/index.html",
-    visual: "sensor",
     tone: "blue"
   },
   {
-    number: "12",
     rank: 8,
     title: "Variable-Latency Integer Multiplier",
-    category: "Computer Architecture / RTL",
-    period: "Cornell ECE",
     summary:
       "A streaming shift-and-add multiplier optimized to skip zero runs and terminate as soon as computation completes.",
     impact: "Variable-latency early termination",
@@ -377,18 +327,14 @@ const projectCatalog = [
     filters: ["Computer Architecture"],
     image: "/assets/projects/integer-multiplier.png",
     imageAlt: "Variable-latency iterative integer multiplier datapath",
-    visual: "cpu",
     tone: "violet"
   },
   {
-    number: "13",
     rank: 7,
     title: "Two-Way Blocking Cache",
-    category: "Memory Systems",
-    period: "Cornell ECE",
     summary:
       "A two-way set-associative, write-back cache with LRU replacement for the TinyRV2 processor.",
-    impact: "Up to 70% lower access latency",
+    impact: "70% lower average access latency on one loop",
     overview:
       "We compared two cache designs for the TinyRV2 processor to see how memory access patterns affect speed. The two-way cache gives frequently reused data more places to stay close to the processor.",
     bullets: [
@@ -404,17 +350,13 @@ const projectCatalog = [
     filters: ["Computer Architecture"],
     image: "/assets/projects/blocking-cache.png",
     imageAlt: "Two-way set-associative blocking cache datapath",
-    visual: "tpu",
     tone: "lime"
   },
   {
-    number: "14",
     rank: 13,
     title: "Digital Galton Board",
-    category: "Embedded Visualization / DMA",
-    period: "Fall 2025",
     summary:
-      "A real-time RP2040 simulation visualizing the Gaussian distribution created by repeated Bernoulli trials.",
+      "An RP2040 simulates balls falling through rows of pegs and plots the distribution of their landing positions.",
     impact: "30 FPS VGA simulation",
     overview:
       "We simulated a Galton board on an RP2040. As balls bounce through rows of pegs, a live histogram shows how many individual paths add up to a bell-shaped distribution.",
@@ -430,16 +372,14 @@ const projectCatalog = [
     tools: ["RP2040", "VGA", "DMA", "SPI DAC"],
     filters: ["Embedded Systems / Microcontrollers"],
     image: "/assets/projects/galton-board.png",
-    imageAlt: "Real-time VGA Digital Galton Board simulation and distribution histogram",
-    visual: "sensor",
+    imageAlt: "Galton board simulation and live histogram on the VGA display",
     tone: "orange"
   },
   {
-    number: "15",
     rank: 14,
     title: "PID-Controlled 1D Helicopter",
-    category: "Embedded Feedback Control",
-    period: "Fall 2025",
+    image: "/assets/projects/pid-helicopter-response.png",
+    imageAlt: "Measured arm angle tracking the target during a 20-second test",
     summary:
       "A one-degree-of-freedom helicopter platform using deterministic PID control and IMU sensor fusion.",
     impact: "1 kHz closed-loop control",
@@ -456,17 +396,11 @@ const projectCatalog = [
     ],
     tools: ["RP2040", "PID", "IMU", "PWM"],
     filters: ["Embedded Systems / Microcontrollers"],
-    visual: "audio",
     tone: "blue"
   }
 ];
 
-const projects = projectCatalog
-  .sort((a, b) => a.rank - b.rank)
-  .map((project, index) => ({
-    ...project,
-    number: String(index + 1).padStart(2, "0")
-  }));
+const projects = projectCatalog.sort((a, b) => a.rank - b.rank);
 
 const projectFilters = ["All", "FPGA", "VLSI", "Research", "Computer Architecture", "Embedded Systems / Microcontrollers"];
 
@@ -474,8 +408,6 @@ const experience = [
   {
     group: "Industry",
     order: 1,
-    type: "Industry",
-    icon: Cpu,
     logos: [amdLogo],
     date: "May 2026 to Present",
     place: "Advanced Micro Devices (AMD)",
@@ -489,8 +421,6 @@ const experience = [
   {
     group: "Academic",
     order: 1,
-    type: "Research",
-    icon: CircuitBoard,
     logos: [cslLogo],
     date: "Aug 2025 to May 2026",
     place: "Zhang Research Group",
@@ -504,8 +434,6 @@ const experience = [
   {
     group: "Academic",
     order: 2,
-    type: "Teaching",
-    icon: BookOpen,
     logos: [experienceCornellLogo],
     date: "Jan 2025 to May 2026",
     place: "Cornell Engineering",
@@ -517,7 +445,7 @@ const experience = [
         date: "Jan 2026 to May 2026",
         leader: "Led by Professor Kirstin Petersen",
         bullets: [
-          "Mentor students in low-level C programming, memory-mapped I/O, interrupts, timers, peripheral interfacing, and real-time scheduling."
+          "Mentored students in low-level C programming, memory-mapped I/O, interrupts, timers, peripheral interfaces, and task scheduling under timing constraints."
         ]
       },
       {
@@ -533,8 +461,6 @@ const experience = [
   {
     group: "Industry",
     order: 2,
-    type: "Industry",
-    icon: BriefcaseBusiness,
     logos: [charterLogo, spectrumLogo],
     date: "May 2025 to Aug 2025",
     place: "Charter Communications / Spectrum",
@@ -548,23 +474,18 @@ const experience = [
   {
     group: "Academic",
     order: 4,
-    type: "Campus Employment",
-    icon: BriefcaseBusiness,
     logos: [experienceCornellLogo],
     date: "Nov 2024 to May 2026",
     place: "Cornell University Athletics",
     role: "Event / Game-Day Staff",
     location: "Ithaca, NY",
     bullets: [
-      "Support event operations by ushering, managing ticketing, and coordinating parking logistics.",
-      "Help deliver efficient game-day operations and a positive attendee experience."
+      "Ushered spectators, managed ticketing, and coordinated parking at Cornell athletics events."
     ]
   },
   {
     group: "Academic",
     order: 3,
-    type: "Project Team",
-    icon: CircuitBoard,
     logos: [ewbCornellLogo],
     logoClass: "timeline-brand-ewb",
     date: "Jan 2025 to Aug 2025",
@@ -718,10 +639,8 @@ function Header() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
           >
-            <span>Navigate</span>
-            {navLinks.map((link, index) => (
+            {navLinks.map((link) => (
               <a href={link.href} key={link.href} onClick={() => setMenuOpen(false)}>
-                <small>{String(index + 1).padStart(2, "0")}</small>
                 {link.label}
               </a>
             ))}
@@ -910,9 +829,7 @@ function Hero() {
                 aria-label={`Show ${media.label}`}
                 aria-pressed={activeMedia === index}
                 key={media.label}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </button>
+              />
             ))}
           </div>
         </div>
@@ -948,7 +865,7 @@ function Intro() {
 
         <div className="about-content">
           <div className="section-heading">
-            <h2>About <em>Me</em></h2>
+            <h2>About Me</h2>
           </div>
 
           <div className="about-education">
@@ -957,7 +874,7 @@ function Intro() {
             </div>
             <div className="about-education-list">
               {education.map((item) => (
-                <article className="about-education-card" key={item.school}>
+                <article className="education-entry" key={item.school}>
                   <img className="education-logo" src={item.logo} alt={`${item.school} logo`} />
                   <div>
                     <h4>{item.school}</h4>
@@ -974,47 +891,6 @@ function Intro() {
         </div>
       </div>
     </section>
-  );
-}
-
-function ProjectGraphic({ type }) {
-  if (type === "tpu") {
-    return (
-      <div className="tpu-graphic">
-        <div className="chip-label">STREAM / 50 MHZ</div>
-        <div className="chip-grid">
-          {Array.from({ length: 16 }).map((_, index) => <i key={index} />)}
-        </div>
-        <span className="signal-line signal-a" /><span className="signal-line signal-b" />
-      </div>
-    );
-  }
-  if (type === "cpu") {
-    return (
-      <div className="pipeline-graphic">
-        <span>INSTRUCTION FLOW</span>
-        <div>{["IF", "ID", "EX", "MEM", "WB"].map((stage, index) => <i key={stage} style={{ "--stage": index }}>{stage}</i>)}</div>
-        <svg viewBox="0 0 500 120" aria-hidden="true"><path d="M12 84 C80 22 132 96 194 48 S312 16 372 66 S438 92 490 30" /></svg>
-      </div>
-    );
-  }
-  if (type === "audio") {
-    return (
-      <div className="audio-graphic">
-
-        <div className="wave-bars">
-          {Array.from({ length: 28 }).map((_, index) => <i key={index} style={{ "--bar": index }} />)}
-        </div>
-        <span>REAL-TIME SYNTHESIS / 44.1 KHZ</span>
-      </div>
-    );
-  }
-  return (
-    <div className="sensor-graphic">
-      <div className="sensor-ring"><span /></div>
-      <i className="sensor-beam sensor-beam-a" /><i className="sensor-beam sensor-beam-b" />
-      <div className="sensor-label">EVENT DETECTED</div>
-    </div>
   );
 }
 
@@ -1039,10 +915,9 @@ function ProjectCard({ project }) {
   return (
     <article className={`project-card project-card-${project.tone}`}>
       <div className="project-card-face project-card-front">
-        <div className={`project-graphic${project.image ? " project-graphic-image" : ""}`}>
-          {project.image ? <img className="project-thumbnail" src={project.image} alt={project.imageAlt} loading="lazy" /> : <ProjectGraphic type={project.visual} />}
+        <div className="project-graphic project-graphic-image">
+          <img className="project-thumbnail" src={project.image} alt={project.imageAlt} loading="lazy" />
         </div>
-        <div className="project-case-label">{project.category}</div>
         <div className="project-card-copy">
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
@@ -1080,7 +955,6 @@ function ProjectCard({ project }) {
       >
         <button type="button" className="project-flip-back" onClick={closeDetails} aria-label={`Close ${project.title} details`} autoFocus><X size={20} aria-hidden="true" /></button>
         <div className="project-card-back-copy">
-          <p className="project-detail-category">{project.category}</p>
           <h3 id={`${detailId}-title`}>{project.title}</h3>
           <p>{project.overview}</p>
           <ul className="project-detail-bullets">{project.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
@@ -1089,9 +963,9 @@ function ProjectCard({ project }) {
             <summary>More details</summary>
             <div className="project-extra-copy">
               {project.moreDetails.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-              {project.image && <img className="project-detail-image" src={project.image} alt={project.imageAlt} loading="lazy" />}
-              <p>{project.tools.join(" · ")}</p>
-              {projectLink && <a className="project-detail-link" href={projectLink} target="_blank" rel="noreferrer">{project.report ? "Read report (PDF)" : "Visit project"} <ArrowUpRight size={18} aria-hidden="true" /></a>}
+              <img className="project-detail-image" src={project.image} alt={project.imageAlt} loading="lazy" />
+              <p>{project.tools.join(", ")}</p>
+              {projectLink && <a className="project-detail-link" href={projectLink} target="_blank" rel="noreferrer">{project.report ? "Read report (PDF)" : "Visit project"}</a>}
             </div>
           </details>
         </div>
@@ -1111,7 +985,7 @@ function Projects() {
     <section className="projects" id="projects">
       <div className="section-shell">
         <div className="module-heading">
-          <h2>My <em>Projects</em></h2>
+          <h2>My Projects</h2>
           <div className="filter-pills" aria-label="Filter projects">
             {projectFilters.map((filter) => (
               <button
@@ -1163,7 +1037,7 @@ function Experience() {
   return (
     <section className="experience section-shell" id="experience">
       <div className="module-heading">
-        <h2>Professional <em>Experience</em></h2>
+        <h2>Professional Experience</h2>
       </div>
       <div className="experience-groups">
         {experienceGroups.map((group) => (
@@ -1173,20 +1047,17 @@ function Experience() {
               {experience
                 .filter((item) => item.group === group)
                 .sort((a, b) => a.order - b.order)
-                .map((item) => {
-                const Icon = item.icon;
-                return (
+                .map((item) => (
                   <article className="timeline-item" key={`${item.place}-${item.role}`}>
                     <span className="timeline-dot" />
                     <div className="timeline-meta"><span>{item.date}</span><span>{item.location}</span></div>
                     <div className="timeline-card">
                       <div className={`timeline-brand ${item.logoClass || ""}`}>
-                        {item.logos?.map((logo, logoIndex) => (
+                        {item.logos.map((logo, logoIndex) => (
                           <img src={logo} alt="" aria-hidden="true" key={`${item.place}-${logoIndex}`} />
-                        )) || <div className="timeline-icon"><Icon size={22} /></div>}
+                        ))}
                       </div>
                       <div>
-                        <p className="timeline-type">{item.type}</p>
                         <h3>{item.role}</h3>
                         <h4 className="timeline-company">{item.place}</h4>
                         {item.subroles ? (
@@ -1206,8 +1077,7 @@ function Experience() {
                       </div>
                     </div>
                   </article>
-                );
-              })}
+                ))}
             </div>
           </section>
         ))}
@@ -1221,21 +1091,17 @@ function Skills() {
     <section className="skills" id="skills">
       <div className="section-shell skills-inner">
         <div className="module-heading">
-          <h2>Technical <em>Skills</em></h2>
+          <h2>Technical Skills</h2>
         </div>
 
-        <div className="skill-groups">
-          {skillCategories.map((category) => (
-            <article className="skill-group" key={category.label}>
-              <div className="skill-group-heading">
-                <h3>{category.label}</h3>
-              </div>
-              <div className="skill-list">
-                {category.items.map((skill) => <span key={skill}>{skill}</span>)}
-              </div>
-            </article>
+        <dl className="skill-index">
+          {skillCategories.map(category => (
+            <div key={category.label}>
+              <dt>{category.label}</dt>
+              <dd>{category.items.join(", ")}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
@@ -1246,19 +1112,12 @@ function Coursework() {
     <section className="coursework" id="coursework">
       <div className="section-shell">
         <div className="module-heading">
-          <h2>Relevant <em>Coursework</em></h2>
+          <h2>Relevant Coursework</h2>
         </div>
 
-        <div className="coursework-grid">
-          {coursework.map((course) => (
-            <motion.article
-              className="coursework-card"
-              key={course}
-            >
-              <h3>{course}</h3>
-            </motion.article>
-          ))}
-        </div>
+        <ul className="course-list">
+          {coursework.map(course => <li key={course}>{course}</li>)}
+        </ul>
       </div>
     </section>
   );
@@ -1270,7 +1129,7 @@ function ResumeLinks() {
   return (
     <div className="resume-actions">
       <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label="Open PDF of resume in a new tab">
-        Open PDF <ArrowUpRight size={18} aria-hidden="true" />
+        Open PDF
       </a>
       <a href={pdf} download aria-label="Download resume PDF">
         Download <Download size={18} aria-hidden="true" />
@@ -1348,7 +1207,7 @@ function Resume() {
 }
 
 function Contact() {
-  const contactCards = [
+  const contactLinks = [
     { label: "Email", value: "mss464@cornell.edu", href: "mailto:mss464@cornell.edu" },
     { label: "GitHub", value: "github.com/mdshad10", href: "https://github.com/mdshad10" },
     { label: "LinkedIn", value: "linkedin.com/in/mdshad4", href: "https://linkedin.com/in/mdshad4" }
@@ -1357,34 +1216,31 @@ function Contact() {
   return (
     <section className="contact section-shell" id="contact">
       <div className="module-heading">
-        <h2>Get In <em>Touch</em></h2>
+        <h2>Get In Touch</h2>
       </div>
 
       <div className="contact-layout">
         <div className="contact-card-list">
-          {contactCards.map((card) => {
-            const content = (
-              <article className="contact-info-card">
-                <p>{card.label}</p>
-                <strong>{card.value}</strong>
-              </article>
-            );
-            return card.href ? <a href={card.href} target={card.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" key={card.label}>{content}</a> : <div key={card.label}>{content}</div>;
-          })}
+          {contactLinks.map(({ label, value, href }) => (
+            <a className="contact-entry" href={href} key={label} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </a>
+          ))}
         </div>
 
         <div className="contact-message">
           <h3>Discuss a hardware opportunity</h3>
           <p>Email me about FPGA design, embedded systems, or computer architecture roles.</p>
           <ActionLink className="contact-button" href="mailto:mss464@cornell.edu" aria-label="Email Md Shad">
-            <span>Send me an email</span><ArrowUpRight size={20} />
+            Send me an email
           </ActionLink>
         </div>
       </div>
       <footer>
         <div><strong>Md Shad</strong><span>Electrical & Computer Engineer</span></div>
-        <div><span>New York, NY</span><a href="https://github.com/mdshad10" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a></div>
-        <a href="#top">Back to top <ArrowUpRight size={14} /></a>
+        <div><span>New York, NY</span><a href="https://github.com/mdshad10" target="_blank" rel="noreferrer">GitHub</a></div>
+        <a href="#top">Back to top</a>
       </footer>
     </section>
   );

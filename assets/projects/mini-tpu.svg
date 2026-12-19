@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Mini-TPU systolic array</title>
+  <desc id="desc">Eight rows of eight connected processing elements. Each element performs a multiply–accumulate operation.</desc>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 15h30M15 0v30" fill="none" stroke="#7393ae" stroke-width="2"/>
+      <rect x="4" y="4" width="22" height="22" rx="3" fill="#dcebf9" stroke="#4074a8"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="300" fill="#fff"/>
+  <rect x="30" y="30" width="240" height="240" fill="url(#grid)"/>
+  <rect x="214" y="124" width="22" height="22" rx="3" fill="#0066cc"/>
+  <path d="M225 135h76l16-16h19" fill="none" stroke="#0066cc" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="22" fill="#1d1d1f">
+    <text x="318" y="94" font-weight="bold">Processing element</text>
+    <text x="318" y="160">Multiply</text>
+    <text x="318" y="189">and accumulate</text>
+  </g>
+</svg>

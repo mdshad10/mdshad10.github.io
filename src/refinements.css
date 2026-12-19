@@ -38,14 +38,6 @@
   letter-spacing: -0.065em;
 }
 
-.module-heading h2 em,
-.section-heading h2 em {
-  font-family: var(--font-system);
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-}
-
 .site-header .desktop-nav a:hover,
 .site-header .desktop-nav a:focus-visible {
   color: #fff;
@@ -72,13 +64,6 @@
   font-weight: 720;
 }
 
-.about-content .section-heading h2 em {
-  font-family: var(--font-system);
-  font-style: normal;
-  font-weight: 760;
-  letter-spacing: -0.06em;
-}
-
 .about-education {
   margin-top: 18px;
   padding-top: 18px;
@@ -91,16 +76,6 @@
 .skills,
 .coursework {
   padding-top: clamp(68px, 7vw, 104px);
-}
-
-.skill-groups,
-.coursework-grid {
-  margin-top: 38px;
-}
-
-.skill-list span {
-  padding: 10px 14px;
-  font-size: clamp(0.84rem, 0.9vw, 0.94rem);
 }
 
 .project-graphic-image {
@@ -170,15 +145,6 @@
   font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: 0.065em;
-}
-
-.coursework-card {
-  will-change: transform;
-}
-
-.coursework-card:hover {
-  border-color: rgba(0, 113, 227, 0.38);
-  box-shadow: 0 24px 52px rgba(38, 44, 66, 0.12);
 }
 
 .experience-groups {
@@ -254,12 +220,6 @@
   font-size: 0.7rem;
   font-weight: 680;
   line-height: 1.5;
-}
-
-.timeline-card .timeline-type {
-  color: #626b7d;
-  font-size: 0.65rem;
-  font-weight: 750;
 }
 
 .timeline-card h3 {
@@ -499,16 +459,6 @@
   object-position: 50% 50%;
 }
 
-.module-heading h2 em,
-.section-heading h2 em,
-.about-content .section-heading h2 em {
-  color: var(--accent);
-  font-family: var(--font-system);
-  font-style: normal;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-}
-
 .projects .filter-pills {
   grid-template-columns: 0.6fr 0.72fr 0.68fr 1.32fr 1.9fr;
 }
@@ -629,14 +579,6 @@
   margin-inline: 0;
 }
 
-.module-heading h2 em,
-.section-heading h2 em,
-.about-content .section-heading h2 em {
-  font-family: var(--font-system);
-  font-style: normal;
-  font-weight: 800;
-}
-
 .site-header .desktop-nav a {
   font-size: clamp(0.86rem, 1.05vw, 1rem);
 }
@@ -747,15 +689,6 @@ body {
   line-height: 0.98;
 }
 
-.module-heading h2 em,
-.section-heading h2 em,
-.about-content .section-heading h2 em {
-  font-family: var(--font-system);
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-}
-
 .experience .module-heading {
   max-width: 1320px;
 }
@@ -779,29 +712,20 @@ body {
   gap: clamp(44px, 6vw, 92px);
 }
 
-.about-education-card,
 .timeline-card,
 .project-card,
-.skill-group,
-.coursework-card,
-.contact-info-card,
 .contact-message {
   border-color: rgba(23, 29, 43, 0.12);
   border-radius: 18px;
   box-shadow: 0 14px 38px rgba(31, 38, 57, 0.065);
 }
 
-.about-education-card,
-.timeline-card,
-.coursework-card,
-.contact-info-card {
+.timeline-card {
   background: rgba(255, 255, 255, 0.9);
 }
 
 .timeline-card,
 .project-card,
-.coursework-card,
-.contact-info-card,
 .contact-message {
   transition:
     border-color 0.18s ease,
@@ -809,9 +733,7 @@ body {
     transform 0.18s ease;
 }
 
-.timeline-card:hover,
-.coursework-card:hover,
-.contact-info-card:hover {
+.timeline-card:hover {
   border-color: rgba(0, 113, 227, 0.28);
   box-shadow: 0 18px 44px rgba(31, 38, 57, 0.1);
 }
@@ -823,7 +745,6 @@ body {
   line-height: 1.68;
 }
 
-.skill-list span,
 .tags span {
   border-color: rgba(23, 29, 43, 0.13);
   background: rgba(255, 255, 255, 0.82);
@@ -865,8 +786,6 @@ footer a:hover {
 
 .experience-groups,
 .project-grid,
-.skill-groups,
-.coursework-grid,
 .contact-layout {
   margin-top: clamp(42px, 5vw, 66px);
 }
@@ -903,8 +822,6 @@ footer a:hover {
 
   .experience-groups,
   .project-grid,
-  .skill-groups,
-  .coursework-grid,
   .contact-layout {
     margin-top: 40px;
   }
@@ -921,8 +838,6 @@ footer a:hover {
   .skip-link,
   .timeline-card,
   .project-card,
-  .coursework-card,
-  .contact-info-card,
   .contact-message {
     transition: none;
   }
@@ -1002,8 +917,6 @@ body.mobile-menu-open {
 
   .about-layout,
   .experience-groups,
-  .skill-groups,
-  .coursework-grid,
   .contact-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1090,16 +1003,12 @@ body.mobile-menu-open {
     min-height: 44px;
   }
 
-  .skill-group,
-  .coursework-card,
-  .contact-info-card,
   .contact-message,
   .timeline-card {
     min-width: 0;
     max-width: 100%;
   }
 
-  .skill-list span,
   .tags span {
     overflow-wrap: anywhere;
   }
@@ -1149,8 +1058,6 @@ body.mobile-menu-open {
   .about-layout,
   .experience-groups,
   .project-grid,
-  .skill-groups,
-  .coursework-grid,
   .contact-layout {
     margin-top: 36px;
   }
@@ -1175,12 +1082,6 @@ body.mobile-menu-open {
     margin-top: 12px;
   }
 
-  .about-education-card {
-    grid-template-columns: 54px minmax(0, 1fr);
-    gap: 14px;
-    padding: 18px;
-  }
-
   .about-education-meta {
     grid-column: 2;
   }
@@ -1190,7 +1091,6 @@ body.mobile-menu-open {
   }
 
   .project-card-copy,
-  .project-case-label,
   .project-result,
   .project-tags,
   .project-card-bottom {
@@ -1237,13 +1137,6 @@ body.mobile-menu-open {
 }
 
 /* Stable reveal and filter transitions. */
-.module-heading h2 em,
-.section-heading h2 em,
-.about-content .section-heading h2 em {
-  font-size: 1.3em;
-  line-height: 0.72;
-  vertical-align: -0.04em;
-}
 
 .project-shuffle-item {
   min-width: 0;
@@ -1254,7 +1147,7 @@ body.mobile-menu-open {
   height: 100%;
 }
 
-/* Focused interaction polish: quiet media, stable portrait, and consistent card lift. */
+/* Hero media and portrait. */
 .hero {
   background: #0b0e14;
 }
@@ -1268,27 +1161,6 @@ body.mobile-menu-open {
   border: 0;
   outline: 0;
   transform: none;
-}
-
-.about-education-card {
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease,
-    transform 0.18s ease;
-}
-
-@media (hover: hover) {
-  .about-education-card:hover {
-    border-color: rgba(0, 113, 227, 0.22);
-    box-shadow: 0 18px 44px rgba(31, 38, 57, 0.1);
-    transform: translateY(-3px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-education-card {
-    transition: none;
-  }
 }
 
 /* Compact project rhythm and polished section transitions. */
@@ -1311,10 +1183,6 @@ body.mobile-menu-open {
 
 .project-case-number {
   top: 239px;
-}
-
-.project-case-label {
-  margin-top: 23px;
 }
 
 .project-card-copy {
@@ -1550,8 +1418,7 @@ body:has(.project-details-dialog[open]) {
     line-height: 1.55;
   }
 
-  .about-layout, .experience-groups, .project-grid,
-  .skill-groups, .coursework-grid, .contact-layout {
+  .about-layout, .experience-groups, .project-grid, .contact-layout {
     margin-top: 24px;
     gap: 14px;
   }
@@ -1578,17 +1445,7 @@ body:has(.project-details-dialog[open]) {
   .about-education-heading h3 { font-size: 1rem; }
   .about-education-list { gap: 10px; margin-top: 12px; }
 
-  .about-education-card {
-    grid-template-columns: 32px minmax(0, 1fr);
-    min-height: 0;
-    gap: 8px;
-    padding: 12px;
-    border-radius: 12px;
-  }
-
   .education-logo { width: 32px; height: 32px; }
-  .about-education-card h4 { font-size: 0.875rem; }
-  .about-education-card p { margin-top: 4px; font-size: 0.78rem; line-height: 1.45; }
   .about-education-meta { grid-column: 2; gap: 4px; font-size: 0.7rem; text-align: left; }
 
   .projects .filter-pills {
@@ -1608,7 +1465,7 @@ body:has(.project-details-dialog[open]) {
     font-size: 0.65rem;
   }
 
-  .project-grid, .skill-groups, .coursework-grid {
+  .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: auto;
     gap: 12px;
@@ -1617,7 +1474,7 @@ body:has(.project-details-dialog[open]) {
   .project-card { border-radius: 12px; }
   .project-card-flip { grid-template-rows: minmax(0, 1fr); }
   .project-card-back { display: none; }
-  .project-case-number, .project-case-label { display: none; }
+  .project-case-number { display: none; }
 
   .project-graphic {
     min-height: 0;
@@ -1687,31 +1544,13 @@ body:has(.project-details-dialog[open]) {
   .timeline-meta { gap: 6px; margin-bottom: 8px; font-size: 0.6rem; }
   .timeline-card { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 12px; }
   .timeline-brand { width: 48px; min-height: 44px; gap: 6px; padding: 5px; border-radius: 8px; }
-  .timeline-icon { width: 32px; height: 32px; }
   .timeline-card h3 { margin-top: 5px; font-size: 1.05rem; line-height: 1.2; }
   .timeline-card .timeline-company { margin-top: 5px; font-size: 0.85rem; }
-  .timeline-card .timeline-type { font-size: 0.55rem; }
   .timeline-card ul { gap: 6px; margin-top: 10px; font-size: 0.82rem; line-height: 1.55; }
   .timeline-subroles { gap: 10px; margin-top: 12px; }
   .timeline-subrole { padding: 10px; }
   .timeline-subrole h5 { font-size: 0.9rem; }
   .timeline-card .timeline-subrole .timeline-leader { font-size: 0.75rem; }
-
-  .skill-group { padding: 14px; border-radius: 12px; }
-  .skill-group:last-child { grid-column: auto; }
-  .skill-group-heading { padding-bottom: 10px; }
-  .skill-group-heading h3 { font-size: 0.95rem; }
-  .skill-group .skill-list { gap: 5px; margin-top: 10px; }
-  .skill-list span { padding: 5px 7px; font-size: 0.7rem; }
-
-  .coursework-card { min-height: 108px; gap: 10px; padding: 14px; border-radius: 12px; }
-  .coursework-card h3 { font-size: 0.95rem; line-height: 1.3; }
-
-  .contact-info-card { display: grid; grid-template-columns: 32px 1fr; column-gap: 10px; min-height: 0; padding: 12px; }
-  .contact-info-icon { grid-row: 1 / 3; width: 32px; height: 32px; }
-  .contact-info-icon svg { width: 18px; }
-  .contact-info-card p { margin: 0; }
-  .contact-info-card strong { margin-top: 3px; }
   .contact-message { padding: 20px; }
   .contact-message h3 { margin-top: 0; font-size: 1.6rem; line-height: 1.15; }
   .contact-message > p { margin-top: 12px; }
@@ -1721,7 +1560,6 @@ body:has(.project-details-dialog[open]) {
 
 @media (min-width: 621px) and (max-width: 900px) {
   .experience-groups, .contact-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .coursework-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 620px) {
@@ -1739,27 +1577,15 @@ body:has(.project-details-dialog[open]) {
   --section-space: 96px;
 }
 
-.about-education-card,
 .timeline-card,
-.skill-group,
-.coursework-card,
-.contact-info-card,
 .contact-message {
   background: var(--surface);
   border-left-color: var(--line);
   backdrop-filter: none;
 }
 
-.hero-media-controls > div {
-  background: #171a21;
-}
-
 .hero-media-controls,
 .hero-hello {
-  color: #fff;
-}
-
-.hero-media-controls button {
   color: #fff;
 }
 
@@ -1768,25 +1594,6 @@ body:has(.project-details-dialog[open]) {
   color: #fff;
 }
 
-.contact-info-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: var(--space-2);
-}
-
-.contact-info-card p,
-.contact-info-card strong {
-  margin: 0;
-}
-
-.coursework-card {
-  gap: var(--space-4);
-}
-
-.skill-groups,
-.coursework-grid,
 .contact-card-list {
   gap: var(--space-4);
 }
@@ -1796,9 +1603,7 @@ body:has(.project-details-dialog[open]) {
   gap: var(--space-3);
 }
 
-.about-education-card,
-.timeline-card,
-.skill-group {
+.timeline-card {
   padding: var(--space-6);
 }
 
@@ -1815,17 +1620,11 @@ a:focus-visible {
 
 @media (max-width: 900px) {
   :root { --section-space: 48px; }
-  .about-education-card,
-  .timeline-card,
-  .skill-group { padding: var(--space-3); }
-  .skill-groups,
-  .coursework-grid,
+  .timeline-card { padding: var(--space-3); }
   .contact-card-list { gap: var(--space-3); }
 }
 
-.project-graphic,
-.sensor-ring,
-.sensor-ring span {
+.project-graphic {
   box-shadow: none;
 }
 
@@ -1879,12 +1678,8 @@ a:focus-visible {
 }
 
 /* Precision polish without changing the portfolio's visual system. */
-.about-education-card,
 .timeline-card,
 .project-card-face,
-.skill-group,
-.coursework-card,
-.contact-info-card,
 .contact-message {
   background-clip: padding-box;
 }
@@ -1926,12 +1721,6 @@ a:focus-visible {
   mix-blend-mode: multiply;
 }
 
-.hero-media-controls > div {
-  background: oklch(24% 0.015 265);
-  border-color: rgb(255 255 255 / 24%);
-  box-shadow: none;
-}
-
 @media (max-width: 900px) {
   .project-graphic-image { --image-outer-radius: 12px; }
 }
@@ -1967,19 +1756,6 @@ body { letter-spacing: -0.01em; }
   line-height: 1.08;
 }
 
-.module-heading h2 em,
-.section-heading h2 em,
-.about-content .section-heading h2 em {
-  font-family: var(--font-system);
-  font-size: 1em;
-  font-style: normal;
-  font-weight: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  vertical-align: baseline;
-  margin-left: 0;
-}
-
 .hero .hero-martin-content h1 {
   font-weight: 600;
   letter-spacing: -0.065em;
@@ -2001,11 +1777,7 @@ body { letter-spacing: -0.01em; }
   --card-pale: var(--surface-blue);
 }
 
-.about-education-card,
 .timeline-card,
-.skill-group,
-.coursework-card,
-.contact-info-card,
 .contact-message,
 .project-card-flippable .project-card-face {
   box-shadow: 0 4px 20px rgb(0 0 0 / 4%);
@@ -2035,9 +1807,7 @@ body { letter-spacing: -0.01em; }
   background: #0077ed;
 }
 
-.hero-media-controls > div { background: #333336; }
-
-/* Product-story cards: quiet surfaces, generous radii, and focused expansion. */
+/* Project cards and details. */
 :root {
   --card-radius: 28px;
   --card-inset: 28px;
@@ -2087,11 +1857,9 @@ body { letter-spacing: -0.01em; }
 
 .project-graphic-image { background: #ececef; }
 .project-thumbnail { object-fit: contain; }
-.project-case-label,
 .project-card-copy,
 .project-result,
 .project-card-bottom { margin-inline: var(--card-inset); }
-.project-case-label { display: block; margin-top: 24px; font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
 .project-card-copy { margin-top: 12px; }
 .project-card-copy h3 { min-height: 0; font-size: 1.75rem; line-height: 1.12; display: block; overflow: visible; }
 .project-card-copy p { min-height: 0; display: block; margin-top: 16px; font-size: 1rem; line-height: 1.5; }
@@ -2120,18 +1888,13 @@ body { letter-spacing: -0.01em; }
 .project-card-back-copy { gap: 24px; }
 .project-card-back-copy h3 { font-size: 2.5rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; }
 .project-card-back-copy p { font-size: 1.0625rem; line-height: 1.6; color: #424245; }
-.project-card-back-copy .project-detail-category { font-size: 0.875rem; color: #6e6e73; }
 .project-detail-image { width: 100%; max-height: 440px; object-fit: contain; border-radius: 16px; background: #f5f5f7; }
 .project-card-back-copy .project-detail-result { color: #1d1d1f; font-weight: 600; }
 .project-detail-bullets { display: grid; gap: 12px; padding-left: 20px; list-style: disc; color: #424245; line-height: 1.6; }
 .project-detail-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; color: #0066cc; }
 .project-detail-link:hover { text-decoration: underline; }
 
-.about-education-card,
 .timeline-card,
-.skill-group,
-.coursework-card,
-.contact-info-card,
 .contact-message { border-radius: 24px; }
 
 @keyframes project-expand {
@@ -2153,7 +1916,6 @@ body { letter-spacing: -0.01em; }
   .project-card-copy p { font-size: 0.875rem; }
   .project-result strong { font-size: 0.8125rem; }
   .project-result span { font-size: 0.6875rem; }
-  .project-case-label { font-size: 0.6875rem; }
 }
 
 @media (max-width: 620px) {
@@ -2161,7 +1923,6 @@ body { letter-spacing: -0.01em; }
   .project-grid { gap: 12px; }
   .project-card-copy h3 { font-size: 1.125rem; }
   .project-card-copy p { font-size: 0.8125rem; }
-  .project-case-label { margin-top: 16px; }
   .project-card-bottom { padding-block: 16px; }
   .project-learn-more { font-size: 0.8125rem; gap: 8px; }
   .project-open-icon { width: 32px; height: 32px; flex-shrink: 0; }
@@ -2188,11 +1949,7 @@ body { letter-spacing: -0.01em; }
 }
 
 .project-card .project-card-front,
-.about-education-card,
 .timeline-card,
-.skill-group,
-.coursework-card,
-.contact-info-card,
 .contact-message {
   box-shadow: var(--card-shadow);
 }
@@ -2205,24 +1962,14 @@ body { letter-spacing: -0.01em; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover .project-card-front,
-  .about-education-card:hover,
-  .timeline-card:hover,
-  .coursework-card:hover,
-  .contact-info-card:hover {
+  .timeline-card:hover {
     box-shadow: var(--card-shadow-hover);
   }
 }
 
 /* Let the soft shadows define card edges instead of dark outlines. */
-.about-education-card,
-.about-education-card:hover,
 .timeline-card,
 .timeline-card:hover,
-.skill-group,
-.coursework-card,
-.coursework-card:hover,
-.contact-info-card,
-.contact-info-card:hover,
 .contact-message,
 .timeline-brand,
 .timeline-subrole {
@@ -2240,19 +1987,8 @@ body { letter-spacing: -0.01em; }
 }
 
 /* Center course names and give contact information a readable hierarchy. */
-.coursework-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: center;
-  align-content: center;
-  text-align: center;
-}
-.coursework-card h3 { font-size: 1.125rem; line-height: 1.4; }
-.contact-info-card p { font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
-.contact-info-card strong { font-size: 1.125rem; line-height: 1.4; }
 .contact-card-list { grid-auto-rows: 1fr; }
 .contact-card-list > a { display: flex; min-width: 0; }
-.contact-card-list .contact-info-card { width: 100%; height: 100%; }
 .contact-message h3 { font-size: clamp(1.6rem, 2.8vw, 2.75rem); line-height: 1.12; }
 
 /* A horizontally scrollable segmented control preserves each label's space. */
@@ -2291,22 +2027,16 @@ body { letter-spacing: -0.01em; }
 .projects .filter-pills button:hover { color: #0066cc; }
 .projects .filter-pills button:focus-visible { outline: 2px solid #0071e3; outline-offset: -2px; }
 
-/* Let the three-card stack determine the shared row height. Preserve all gaps. */
+/* Align the contact prompt with the adjacent links. */
 @media (min-width: 1201px), (min-width: 621px) and (max-width: 900px) {
-  .contact-message { contain: size; min-height: 0; align-self: stretch; }
+  .contact-message { align-self: stretch; }
 }
 
-@media (max-width: 900px) {
-  .coursework-card h3 { font-size: 1rem; }
-  .contact-info-card strong { font-size: 1rem; }
+@media (max-width: 1024px) {
   .projects .filter-pills button { font-size: 0.9375rem; padding-inline: 16px; }
 }
 
 /* Larger course titles and clearer homepage introduction/navigation. */
-.coursework-card h3 {
-  font-size: 1.25rem;
-  line-height: 1.4;
-}
 
 .site-header .desktop-nav a {
   font-size: clamp(1rem, 1.5vw, 1.375rem);
@@ -2318,10 +2048,6 @@ body { letter-spacing: -0.01em; }
 .site-header .menu-toggle { font-size: 0.9375rem; }
 .hero-hello { font-size: clamp(1.35rem, 2.6vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.4; }
 .hero-martin-meta > div:first-child { font-size: 0.75rem; line-height: 1.5; }
-
-@media (max-width: 900px) {
-  .coursework-card h3 { font-size: 1.125rem; }
-}
 
 @media (max-width: 620px) {
   .site-header .wordmark { font-size: 1.125rem; }
@@ -2350,10 +2076,6 @@ body { letter-spacing: -0.01em; }
   border-radius: max(0px, calc(var(--image-outer-radius) - var(--image-inset)));
 }
 
-.coursework-card {
-  background: #f5f5f7;
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-message:hover {
     transform: translateY(-3px);
@@ -2362,18 +2084,9 @@ body { letter-spacing: -0.01em; }
 }
 
 /* Consistent product-card motion and monochrome section headings. */
-.module-heading h2 em,
-.section-heading h2 em,
-.about-content .section-heading h2 em {
-  color: var(--ink);
-}
 
 .project-card,
-.about-education-card,
 .timeline-card,
-.skill-group,
-.coursework-card,
-.contact-info-card,
 .contact-message {
   transition: transform 300ms var(--card-ease), box-shadow 300ms var(--card-ease);
   transform-origin: center;
@@ -2381,15 +2094,10 @@ body { letter-spacing: -0.01em; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover,
-  .about-education-card:hover,
   .timeline-card:hover,
-  .skill-group:hover,
-  .coursework-card:hover,
-  .contact-info-card:hover,
   .contact-message:hover {
     transform: translateY(-2px) scale(1.01);
   }
-  .skill-group:hover { box-shadow: var(--card-shadow-hover); }
 }
 
 .projects .filter-pills button { position: relative; isolation: isolate; }
@@ -2418,17 +2126,12 @@ body { letter-spacing: -0.01em; }
 
 @media (prefers-reduced-motion: reduce) {
   .project-card,
-  .about-education-card,
   .timeline-card,
-  .skill-group,
-  .coursework-card,
-  .contact-info-card,
   .contact-message { transform: none !important; transition: none; }
 }
 
-/* Separate white skill cards from the section without adding outlines. */
-.skills { background: #e8e8ed; }
-.skills .skill-group { background: #fff; }
+
+
 
 .site-header .desktop-nav a,
 .site-header .wordmark,
@@ -2448,14 +2151,12 @@ body { letter-spacing: -0.01em; }
 /* Compact project rows without changing content or text sizing. */
 .project-graphic,
 .project-graphic-image { aspect-ratio: 16 / 9; }
-.project-case-label { margin-top: 20px; }
-.project-card-copy { margin-top: 10px; }
+
 .project-card-copy p { margin-top: 12px; }
 .project-result { margin-top: 18px; }
 .project-card-bottom { padding-block: 18px; }
 
 @media (max-width: 620px) {
-  .project-case-label { margin-top: 12px; }
   .project-result { margin-top: 16px; }
   .project-card-bottom { padding-block: 12px; }
 }
@@ -2601,10 +2302,7 @@ body:has(.resume-preview[open]) { overflow: hidden; }
   .about-education { grid-column: 1 / -1; margin-top: 0; padding-top: 0; border-top: 0; }
   .about-education-heading h3 { font-size: 1.25rem; }
   .about-education-list { margin-top: 16px; gap: 16px; }
-  .about-education-card { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 20px; }
   .education-logo { width: 40px; height: 40px; }
-  .about-education-card h4 { font-size: 1rem; line-height: 1.4; }
-  .about-education-card p { font-size: 0.9375rem; line-height: 1.5; }
   .about-education-meta { font-size: 0.875rem; line-height: 1.5; }
 
   .experience-groups { gap: 40px; }
@@ -2619,7 +2317,6 @@ body:has(.resume-preview[open]) { overflow: hidden; }
   .timeline-card h3 { font-size: 1.25rem; line-height: 1.3; text-wrap: balance; }
   .timeline-card .timeline-company { font-size: 1rem; }
   .timeline-card ul { margin-top: 16px; gap: 12px; font-size: 0.9375rem; line-height: 1.6; }
-  .timeline-card .timeline-type { font-size: 0.75rem; }
 
   .project-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .project-graphic,
@@ -2629,7 +2326,6 @@ body:has(.resume-preview[open]) { overflow: hidden; }
   .project-result { margin-top: 16px; }
   .project-result strong { font-size: 0.9375rem; }
   .project-result span { font-size: 0.8125rem; }
-  .project-case-label { font-size: 0.8125rem; }
   .project-learn-more { min-height: 48px; font-size: 1rem; }
   .project-open-icon { width: 40px; height: 40px; }
   .projects .filter-pills { scroll-padding-inline: 6px; overscroll-behavior-x: contain; }
@@ -2637,19 +2333,7 @@ body:has(.resume-preview[open]) { overflow: hidden; }
   .project-details-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 16px 20px 28px; }
   .project-card-back-copy p,
   .project-detail-bullets { font-size: 1rem; line-height: 1.6; }
-
-  .skill-groups { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .skill-group { padding: 20px; }
-  .skill-group-heading h3 { font-size: 1.125rem; line-height: 1.4; }
-  .skill-group .skill-list { gap: 8px; }
-  .skill-list span { font-size: 0.875rem; padding: 8px 10px; line-height: 1.4; }
-  .coursework-grid { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 16px; }
-  .coursework-card { padding: 20px 12px; min-height: 80px; }
-  .coursework-card h3 { font-size: 1rem; line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance; }
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
-  .contact-info-card { padding: 20px; }
-  .contact-info-card p { font-size: 1rem; }
-  .contact-info-card strong { font-size: 1.125rem; }
   .contact-message { contain: none; padding: 24px; }
   .contact-message h3 { font-size: 1.75rem; }
   .contact-message > p { font-size: 1rem; line-height: 1.6; }
@@ -2747,37 +2431,7 @@ body:has(.resume-preview[open]) { overflow: hidden; }
     overflow: visible;
     text-wrap: balance;
   }
-  .hero-media-controls > div {
-    flex-shrink: 0;
-    gap: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-  }
 
-  /* The visible slide indicators sit inside full-size touch targets. */
-  .hero-media-controls button,
-  .hero-media-controls button.active {
-    transition: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    font-size: 0;
-    background: none;
-  }
-  .hero-media-controls button::after {
-    content: "";
-    width: 36px;
-    height: 4px;
-    border-radius: 2px;
-    background: rgb(255 255 255 / 38%);
-    transition: background-color 180ms ease;
-  }
-  .hero-media-controls button.active::after { background: white; }
-  .hero-media-controls button:focus-visible { outline: 2px solid white; }
 }
 
 /* Reserve the right side for the slideshow when the phone is sideways. */
@@ -2791,7 +2445,6 @@ body:has(.resume-preview[open]) { overflow: hidden; }
     align-content: safe center;
     padding-block: 76px 20px;
   }
-  .mobile-nav > span { display: none; }
   .mobile-nav a { font-size: 1.5rem; min-height: 48px; line-height: 1.2; }
   .mobile-nav a:last-child { border-bottom: 0; }
   .hero-martin-content {
@@ -2815,18 +2468,106 @@ body:has(.resume-preview[open]) { overflow: hidden; }
 
 /* Touch devices have no sticky hover elevation or scale. */
 @media (hover: none) {
-  .about-education-card:hover,
   .timeline-card:hover,
-  .skill-group:hover,
-  .coursework-card:hover,
-  .contact-info-card:hover,
   .contact-message:hover { transform: none; box-shadow: var(--card-shadow); }
 }
 
+/* Keep long filters scrollable inside the section on narrower screens. */
+.projects .module-heading { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 900px), (pointer: coarse) and (max-width: 1024px) {
-  .projects .module-heading { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
   .projects .module-heading h2 { max-width: 100%; }
   .projects .filter-pills { width: 100%; min-width: 0; max-width: 100%; }
+}
+
+/* Education, skills, courses and contact information are read as lists. */
+.about-education-list { gap: 28px; margin-top: 24px; }
+.education-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 20px;
+}
+.education-entry h4 { margin: 0; font-size: 1.125rem; line-height: 1.35; }
+.education-entry p { margin: 4px 0 0; color: var(--ink-soft); line-height: 1.5; }
+.education-entry .about-education-meta {
+  gap: 0;
+  color: var(--ink-soft);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+.timeline-meta, .timeline-subrole > span, .timeline-subrole .timeline-leader {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.timeline-meta span:first-child { color: var(--ink); padding: 0; background: none; }
+.timeline-card h3 { margin-top: 0; }
+.timeline-card .timeline-subrole { background: none; padding: 0; border: 0; }
+.timeline-card .timeline-subroles { gap: 24px; }
+.project-card-front .project-card-copy { margin-top: var(--card-inset); }
+
+.skills { background: var(--paper-warm); }
+.skill-index, .course-list {
+  max-width: 1050px;
+  margin: clamp(32px, 4vw, 56px) auto 0;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.6;
+}
+.skill-index { display: grid; gap: 28px; }
+.skill-index > div {
+  display: grid;
+  grid-template-columns: minmax(200px, 28%) 1fr;
+  gap: 32px;
+}
+.skill-index dt, .course-list li { text-wrap: balance; }
+.skill-index dt { font-weight: 600; }
+.skill-index dd { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
+.coursework { border-top: 0; }
+.course-list {
+  list-style: none;
+  columns: 3;
+  column-gap: 48px;
+  font-weight: 500;
+}
+.course-list li { break-inside: avoid; padding-block: 10px; }
+.contact-card-list .contact-entry {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.contact-entry strong { color: #0066cc; font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
+.contact-entry:hover strong { text-decoration: underline; }
+.contact-message h3 { margin-top: 0; }
+.contact-message .contact-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 500;
+}
+@media (max-width: 1120px) {
+  .education-entry { grid-template-columns: auto minmax(0, 1fr); }
+  .education-entry .about-education-meta { grid-column: 2; text-align: left; }
+}
+@media (max-width: 900px) {
+  .course-list { columns: 2; column-gap: 28px; }
+}
+@media (max-width: 620px) {
+  .education-entry { gap: 8px 16px; }
+  .education-entry h4 { font-size: 1rem; }
+  .education-entry p { font-size: 0.9375rem; }
+  .education-entry .about-education-meta { font-size: 0.875rem; }
+  .skill-index { gap: 24px; }
+  .skill-index > div { grid-template-columns: 1fr; gap: 4px; }
+  .skill-index dt { font-size: 1.125rem; }
+  .course-list { columns: 1; }
+  .course-list li { padding-block: 8px; }
+  .contact-layout { gap: 28px; }
+  .contact-card-list .contact-entry { min-height: 60px; }
 }
 
 /* Optional depth inside the existing project dialog. */
