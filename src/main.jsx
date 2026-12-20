@@ -1094,14 +1094,18 @@ function Skills() {
           <h2>Technical Skills</h2>
         </div>
 
-        <dl className="skill-index">
-          {skillCategories.map(category => (
-            <div key={category.label}>
-              <dt>{category.label}</dt>
-              <dd>{category.items.join(", ")}</dd>
-            </div>
+        <div className="skill-groups">
+          {skillCategories.map((category) => (
+            <article className="skill-group" key={category.label}>
+              <div className="skill-group-heading">
+                <h3>{category.label}</h3>
+              </div>
+              <div className="skill-list">
+                {category.items.map((skill) => <span key={skill}>{skill}</span>)}
+              </div>
+            </article>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );
@@ -1115,9 +1119,13 @@ function Coursework() {
           <h2>Relevant Coursework</h2>
         </div>
 
-        <ul className="course-list">
-          {coursework.map(course => <li key={course}>{course}</li>)}
-        </ul>
+        <div className="coursework-grid">
+          {coursework.map((course) => (
+            <article className="coursework-card" key={course}>
+              <h3>{course}</h3>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

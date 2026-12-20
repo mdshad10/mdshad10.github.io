@@ -1950,6 +1950,8 @@ body { letter-spacing: -0.01em; }
 
 .project-card .project-card-front,
 .timeline-card,
+.skill-group,
+.coursework-card,
 .contact-message {
   box-shadow: var(--card-shadow);
 }
@@ -1962,7 +1964,9 @@ body { letter-spacing: -0.01em; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover .project-card-front,
-  .timeline-card:hover {
+  .timeline-card:hover,
+  .skill-group:hover,
+  .coursework-card:hover {
     box-shadow: var(--card-shadow-hover);
   }
 }
@@ -2087,6 +2091,8 @@ body { letter-spacing: -0.01em; }
 
 .project-card,
 .timeline-card,
+.skill-group,
+.coursework-card,
 .contact-message {
   transition: transform 300ms var(--card-ease), box-shadow 300ms var(--card-ease);
   transform-origin: center;
@@ -2095,6 +2101,8 @@ body { letter-spacing: -0.01em; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover,
   .timeline-card:hover,
+  .skill-group:hover,
+  .coursework-card:hover,
   .contact-message:hover {
     transform: translateY(-2px) scale(1.01);
   }
@@ -2127,6 +2135,8 @@ body { letter-spacing: -0.01em; }
 @media (prefers-reduced-motion: reduce) {
   .project-card,
   .timeline-card,
+  .skill-group,
+  .coursework-card,
   .contact-message { transform: none !important; transition: none; }
 }
 
@@ -2479,7 +2489,105 @@ body:has(.resume-preview[open]) { overflow: hidden; }
   .projects .filter-pills { width: 100%; min-width: 0; max-width: 100%; }
 }
 
-/* Education, skills, courses and contact information are read as lists. */
+/* Skill categories and individual courses */
+.skills { background: #e8e8ed; }
+
+.skill-groups,
+.coursework-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: clamp(42px, 5vw, 66px);
+}
+.skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.coursework-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.skill-group,
+.coursework-card {
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 24px;
+}
+.skill-group {
+  background: var(--surface);
+  padding: var(--space-6);
+}
+.skill-group:last-child { grid-column: 1 / -1; }
+.skill-group-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.skill-group-heading h3 {
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  letter-spacing: -0.035em;
+}
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+.skill-list span {
+  border: 1px solid rgb(23 29 43 / 13%);
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: rgb(255 255 255 / 82%);
+  color: var(--ink-soft);
+  font-size: clamp(0.84rem, 0.9vw, 0.94rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.coursework-card {
+  position: relative;
+  will-change: transform;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: 170px;
+  padding: 22px;
+  background: var(--paper-warm);
+}
+.coursework-card h3 {
+  grid-column: 1 / -1;
+  max-width: 260px;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 1120px) {
+  .coursework-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .skill-groups, .coursework-grid { margin-top: var(--space-6); gap: var(--space-3); }
+  .skill-group, .coursework-card { max-width: 100%; }
+  .skill-group { padding: var(--space-3); }
+  .skill-group:last-child { grid-column: auto; }
+  .skill-group-heading { padding-bottom: 10px; }
+  .skill-group-heading h3 { font-size: 0.95rem; }
+  .skill-list { gap: 5px; margin-top: 10px; }
+  .skill-list span { padding: 5px 7px; font-size: 0.7rem; }
+  .coursework-card { padding: 14px; min-height: 108px; }
+  .coursework-card h3 { font-size: 1.125rem; }
+}
+@media (max-width: 620px) {
+  .skill-groups { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .skill-group { padding: 20px; }
+  .skill-group-heading h3 { font-size: 1.125rem; line-height: 1.4; }
+  .skill-list { gap: 8px; }
+  .skill-list span { font-size: 0.875rem; padding: 8px 10px; line-height: 1.4; }
+  .coursework-grid { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: var(--space-4); }
+  .coursework-card { padding: 20px 12px; min-height: 80px; }
+  .coursework-card h3 { font-size: 1rem; letter-spacing: -0.01em; text-wrap: balance; }
+}
+
+/* Education and contact information */
 .about-education-list { gap: 28px; margin-top: 24px; }
 .education-entry {
   display: grid;
@@ -2507,30 +2615,6 @@ body:has(.resume-preview[open]) { overflow: hidden; }
 .timeline-card .timeline-subroles { gap: 24px; }
 .project-card-front .project-card-copy { margin-top: var(--card-inset); }
 
-.skills { background: var(--paper-warm); }
-.skill-index, .course-list {
-  max-width: 1050px;
-  margin: clamp(32px, 4vw, 56px) auto 0;
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  line-height: 1.6;
-}
-.skill-index { display: grid; gap: 28px; }
-.skill-index > div {
-  display: grid;
-  grid-template-columns: minmax(200px, 28%) 1fr;
-  gap: 32px;
-}
-.skill-index dt, .course-list li { text-wrap: balance; }
-.skill-index dt { font-weight: 600; }
-.skill-index dd { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
-.coursework { border-top: 0; }
-.course-list {
-  list-style: none;
-  columns: 3;
-  column-gap: 48px;
-  font-weight: 500;
-}
-.course-list li { break-inside: avoid; padding-block: 10px; }
 .contact-card-list .contact-entry {
   flex-direction: column;
   align-items: flex-start;
@@ -2553,19 +2637,11 @@ body:has(.resume-preview[open]) { overflow: hidden; }
   .education-entry { grid-template-columns: auto minmax(0, 1fr); }
   .education-entry .about-education-meta { grid-column: 2; text-align: left; }
 }
-@media (max-width: 900px) {
-  .course-list { columns: 2; column-gap: 28px; }
-}
 @media (max-width: 620px) {
   .education-entry { gap: 8px 16px; }
   .education-entry h4 { font-size: 1rem; }
   .education-entry p { font-size: 0.9375rem; }
   .education-entry .about-education-meta { font-size: 0.875rem; }
-  .skill-index { gap: 24px; }
-  .skill-index > div { grid-template-columns: 1fr; gap: 4px; }
-  .skill-index dt { font-size: 1.125rem; }
-  .course-list { columns: 1; }
-  .course-list li { padding-block: 8px; }
   .contact-layout { gap: 28px; }
   .contact-card-list .contact-entry { min-height: 60px; }
 }
